@@ -44,6 +44,19 @@ const dateFormat = new Intl.DateTimeFormat('fr-FR', {
   minute: '2-digit',
 });
 
+// Commandes de tirages payées (y compris en cours d'impression ou expédiées).
+const SOLD_STATUSES = ['paid', 'in_production', 'shipped', 'delivered'] as const;
+
+/** « 30 × 20 cm encadré » et « 20 × 30 cm encadré » sont le même format. */
+function printFormat(label: string): { key: string; label: string; area: number; framed: boolean } {
+  const match = label.match(/(\d+)\s*×\s*(\d+)/);
+  const framed = /encadr/i.test(label);
+  if (!match) return { key: label, label, area: 0, framed };
+  const [small = 0, large = 0] = [Number(match[1]), Number(match[2])].sort((a, b) => a - b);
+  const size = `${small} × ${large} cm`;
+  return { key: `${size}|${framed}`, label: framed ? `${size} encadré` : size, area: small * large, framed };
+}
+
 const isOffline = (p: Pledge) => p.stripe_checkout_session_id.startsWith('hors-site-');
 
 function delivery(p: Pledge): string {
@@ -72,7 +85,8 @@ export default async function AdminPreordersPage({
   }
 
   const supabase = createAdminClient();
-  const [{ data: pledgesData }, { data: tiersData }, { data: registrationsData }] = await Promise.all([
+  const [{ data: pledgesData }, { data: tiersData }, { data: registrationsData }, { data: ordersData }, { data: itemsData }] =
+    await Promise.all([
     supabase
       .from('book_preorder_pledges')
       .select(
@@ -81,6 +95,8 @@ export default async function AdminPreordersPage({
       .order('created_at', { ascending: false }),
     supabase.from('book_preorder_tiers').select('slug,book_units,stock_limit,claimed_count,published'),
     supabase.from('exhibition_registrations').select('first_name,email,message,visit_days,visit_slots'),
+    supabase.from('orders').select('id,total_cents').in('status', [...SOLD_STATUSES]),
+    supabase.from('order_items').select('order_id,photo_title,option_label,quantity,total_cents'),
   ]);
 
   const pledges = (pledgesData ?? []) as Pledge[];
@@ -140,6 +156,34 @@ export default async function AdminPreordersPage({
     };
   });
 
+  // Tirages vendus : par format (orientation ignorée) et par photo.
+  const soldOrders = ordersData ?? [];
+  const soldIds = new Set(soldOrders.map((o) => o.id));
+  const soldItems = (itemsData ?? []).filter((item) => soldIds.has(item.order_id));
+  const printsSold = soldItems.reduce((sum, item) => sum + item.quantity, 0);
+  const printsCashed = soldOrders.reduce((sum, o) => sum + o.total_cents, 0);
+  const formatRows = [
+    ...soldItems
+      .reduce((map, item) => {
+        const format = printFormat(item.option_label);
+        const row = map.get(format.key) ?? { ...format, quantity: 0, cents: 0 };
+        row.quantity += item.quantity;
+        row.cents += item.total_cents ?? 0;
+        return map.set(format.key, row);
+      }, new Map<string, ReturnType<typeof printFormat> & { quantity: number; cents: number }>())
+      .values(),
+  ].sort((a, b) => a.area - b.area || Number(a.framed) - Number(b.framed));
+  const photoRows = [
+    ...soldItems
+      .reduce((map, item) => map.set(item.photo_title, (map.get(item.photo_title) ?? 0) + item.quantity), new Map<string, number>())
+      .entries(),
+  ].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'));
+  const printStats = [
+    { label: 'Tirages vendus', value: String(printsSold), detail: `${formatRows.length} format${formatRows.length > 1 ? 's' : ''} différent${formatRows.length > 1 ? 's' : ''}` },
+    { label: 'Commandes', value: String(soldOrders.length), detail: 'payées sur le site' },
+    { label: 'Encaissé', value: formatPrice(printsCashed), detail: 'via Stripe, livraison comprise' },
+  ];
+
   const stats = [
     { label: 'Livres précommandés', value: String(books), detail: `objectif en cours : ${step}` },
     { label: 'Commandes', value: String(orders.length), detail: `${online.length} en ligne · ${orders.length - online.length} hors site` },
@@ -177,6 +221,61 @@ export default async function AdminPreordersPage({
             </div>
           ))}
         </dl>
+
+        <section className="mt-16">
+          <h2 className="font-display text-2xl font-light sm:text-3xl">Tirages vendus</h2>
+          <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-ink-line bg-ink-line lg:grid-cols-3">
+            {printStats.map((s, i) => (
+              <div key={s.label} className={`bg-ink-soft p-5 ${i === 0 ? 'col-span-2 lg:col-span-1' : ''}`}>
+                <dt className="text-[0.6875rem] tracking-[0.14em] text-paper-faint uppercase">{s.label}</dt>
+                <dd className="mt-2 font-display text-3xl font-light tabular-nums sm:text-4xl">{s.value}</dd>
+                <dd className="mt-1 text-xs text-paper-dim">{s.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          {printsSold === 0 ? (
+            <p className="mt-4 text-sm text-paper-dim">Aucun tirage vendu pour l’instant.</p>
+          ) : (
+            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+              <table className="w-full text-sm">
+                <caption className="pb-3 text-left font-display text-xl font-light">Par format</caption>
+                <thead>
+                  <tr className="border-b border-ink-line text-[0.6875rem] tracking-[0.12em] text-paper-faint uppercase">
+                    <th scope="col" className="py-2 text-left font-normal">Format</th>
+                    <th scope="col" className="py-2 text-right font-normal">Tirages</th>
+                    <th scope="col" className="py-2 text-right font-normal">Montant</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-line tabular-nums">
+                  {formatRows.map((row) => (
+                    <tr key={row.key}>
+                      <th scope="row" className="py-2.5 text-left font-normal text-paper">{row.label}</th>
+                      <td className="py-2.5 text-right text-paper">{row.quantity}</td>
+                      <td className="py-2.5 text-right text-paper-dim">{formatPrice(row.cents)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <table className="w-full text-sm">
+                <caption className="pb-3 text-left font-display text-xl font-light">Par photo</caption>
+                <thead>
+                  <tr className="border-b border-ink-line text-[0.6875rem] tracking-[0.12em] text-paper-faint uppercase">
+                    <th scope="col" className="py-2 text-left font-normal">Photo</th>
+                    <th scope="col" className="py-2 text-right font-normal">Tirages</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-line tabular-nums">
+                  {photoRows.map(([title, quantity]) => (
+                    <tr key={title}>
+                      <th scope="row" className="py-2.5 text-left font-normal text-paper">{title}</th>
+                      <td className="py-2.5 text-right text-paper">{quantity}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
 
         <section className="mt-16">
           <h2 className="font-display text-2xl font-light sm:text-3xl">Exposition</h2>
