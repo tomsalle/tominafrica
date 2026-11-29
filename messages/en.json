@@ -504,7 +504,7 @@
       }
     },
     "contributions": {
-      "title": "{count, plural, =0 {Orders} one {# order} other {# orders}}",
+      "title": "Your messages",
       "anonymous": "Someone anonymous",
       "choseTier": "ordered",
       "donated": "made a donation",

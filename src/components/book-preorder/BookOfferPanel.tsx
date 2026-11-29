@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { PreorderCountdown, PreorderGate } from '@/components/book-preorder/PreorderCountdown';
 import { TierPledgeForm } from '@/components/book-preorder/TierPledgeForm';
-import { CalendarIcon, GiftIcon, UsersIcon } from '@/components/book-preorder/icons';
+import { CalendarIcon, GiftIcon } from '@/components/book-preorder/icons';
 import { BOOK_PRINT_RUN, type PreorderPhase } from '@/lib/book-preorder/config';
 import type { BookOffer } from '@/lib/book-preorder/page-data';
 import { isExhibitionUpcoming } from '@/lib/exhibition/event';
@@ -18,14 +18,12 @@ export const BUY_ANCHOR = 'acheter';
 export function BookOfferPanel({
   offer,
   checkoutEnabled,
-  ordersCount,
   closed,
   daysLeft,
   phase,
 }: {
   offer: BookOffer | null;
   checkoutEnabled: boolean;
-  ordersCount: number;
   closed: boolean;
   /** null : précommande sans date de fin. */
   daysLeft: number | null;
@@ -91,10 +89,6 @@ export function BookOfferPanel({
 
       <div className="mt-8 border-t border-ink-line pt-6">
         <p className="flex items-center gap-2 text-sm text-paper-dim">
-          <UsersIcon className="size-5 text-paper-faint" />
-          {t('progress.ordersCount', { count: ordersCount })}
-        </p>
-        <p className="mt-2 flex items-center gap-2 text-sm text-paper-dim">
           <CalendarIcon className="size-5 text-paper-faint" />
           {closed
             ? t('deadline.ended')

@@ -142,7 +142,6 @@ export default async function BookPreorderPage({
               <BookOfferPanel
                 offer={offer}
                 checkoutEnabled={isCheckoutEnabled()}
-                ordersCount={progress.pledgesCount}
                 closed={closed}
                 daysLeft={daysLeft}
                 phase={phase}

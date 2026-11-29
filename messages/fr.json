@@ -504,7 +504,7 @@
       }
     },
     "contributions": {
-      "title": "{count, plural, =0 {Les commandes} one {# commande} other {# commandes}}",
+      "title": "Vos messages",
       "anonymous": "Une personne anonyme",
       "choseTier": "a commandé",
       "donated": "a fait un don",
