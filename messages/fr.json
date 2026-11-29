@@ -471,7 +471,7 @@
     "howItWorks": {
       "title": "Comment ça marche",
       "p1": "Vous achetez le livre, 39 € l’exemplaire. Le paiement est sécurisé par Stripe : aucune donnée bancaire ne transite par ce site.",
-      "p2": "Au moment du paiement, vous choisissez votre mode de livraison. Pour plusieurs exemplaires, il suffit de passer plusieurs commandes, ou de nous écrire."
+      "p2": "Vous choisissez le nombre d’exemplaires avant de payer, puis votre mode de livraison au moment du paiement."
     },
     "form": {
       "genericError": "Une erreur est survenue. Réessayez dans un instant.",

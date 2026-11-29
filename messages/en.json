@@ -471,7 +471,7 @@
     "howItWorks": {
       "title": "How it works",
       "p1": "You buy the book, €39 per copy. Payment is secured by Stripe — no card details ever pass through this site.",
-      "p2": "You choose your delivery method at checkout. For several copies, simply place several orders, or write to us."
+      "p2": "You choose the number of copies before paying, then your delivery method at checkout."
     },
     "form": {
       "genericError": "Something went wrong. Please try again in a moment.",
