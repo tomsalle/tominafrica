@@ -22,7 +22,7 @@
     "exhibition": "Exposition",
     "exhibitionDates": "27 — 29 nov.",
     "book": "Le livre",
-    "bookBadge": "Précommande"
+    "bookBadge": "Disponible"
   },
   "footer": {
     "legalNav": "Informations légales",
@@ -187,7 +187,7 @@
     "welcomeP1": "À travers ce livre, nous ne vous invitons pas seulement à découvrir les paysages d’un continent exceptionnel. Nous vous emmenons partager le quotidien de celles et ceux qui nous ont accueillis, les histoires qu’ils nous ont confiées et les émotions qui ont transformé cette traversée en une aventure profondément humaine.",
     "bookEyebrow": "Le livre",
     "bookP1": "Un livre photographique reviendra sur les six mois de cette traversée, à paraître prochainement.",
-    "preorderCta": "Précommander le livre",
+    "preorderCta": "Acheter le livre",
     "preorderSoon": "Précommande bientôt disponible",
     "exhibitionEyebrow": "L’exposition",
     "exhibitionP1": "Du 27 au 29 novembre 2026, chez Mecanicus (70 avenue Jean Moulin, 75014 Paris), autour des photographies de cette traversée, de voitures, de nos vidéos de voyage et de la sortie de notre livre. Vernissage le vendredi 27 novembre.",
@@ -342,20 +342,20 @@
     "deliveryFieldLabel": "Mode de livraison",
     "deliveryPickup": "Retrait à l’exposition (Paris, 27–29 nov.) — gratuit",
     "deliveryVinted": "Envoi via Vinted — environ 1 € à payer sur l’app",
-    "closed": "La précommande est terminée.",
+    "closed": "Le livre n’est plus en vente.",
     "extraDonationName": "Don pour l’installation de l’exposition",
     "notYetOpen": "La précommande ouvre le vendredi 16 octobre à 12 h."
   },
   "bookPreorder": {
-    "metaTitle": "Précommander le livre",
-    "metaDescription": "Précommandez le livre photographique de Tom in Africa — édition limitée, financement participatif.",
+    "metaTitle": "Le livre « 1 Mère, 1 Fils, 1 Rêve »",
+    "metaDescription": "Le livre photographique de Tom in Africa, 1 Mère, 1 Fils, 1 Rêve : 112 pages, édition limitée à 300 exemplaires, 39 €.",
     "nav": {
       "book": "Le livre",
       "faq": "FAQ",
-      "cta": "Précommander"
+      "cta": "Acheter"
     },
     "hero": {
-      "eyebrow": "Précommande",
+      "eyebrow": "Disponible",
       "title": "1 Mère, 1 Fils, 1 Rêve",
       "subtitle": "Le livre de l’aventure !"
     },
@@ -395,7 +395,7 @@
       "format": "Format : 22 × 29,7 cm, un peu plus grand qu’un A4 : idéal pour l’emporter partout sans l’abîmer",
       "printRun": "Tirage : {count} exemplaires, en édition limitée",
       "deadline": "Fin de la précommande : 20 novembre 2026",
-      "delivery": "Disponible à partir du 27 novembre 2026, jour du vernissage de l’exposition à Paris"
+      "delivery": "Disponible dès maintenant"
     },
     "budget": {
       "title": "Ce que financent les précommandes",
@@ -448,32 +448,30 @@
     },
     "shipping": {
       "title": "Livraison",
-      "estimateLabel": "Date de livraison estimée",
-      "estimate": "27 novembre 2026, jour du vernissage de l’exposition à Paris",
+      "estimateLabel": "Disponibilité",
+      "estimate": "Disponible dès maintenant",
       "modesTitle": "Modes d’expédition",
       "modesPickup": "Retrait à l’exposition — gratuit. Votre livre vous attend chez Mecanicus (Paris 14e), du 27 au 29 novembre 2026.",
-      "modesVinted": "Envoi via Vinted — aucun frais de port sur ce site. Après votre précommande, je vous contacte pour organiser l’envoi depuis mon compte Vinted : vous ne payez que l’expédition sur l’application (environ 1 €).",
+      "modesVinted": "Envoi via Vinted — aucun frais de port sur ce site. Après votre commande, je vous contacte pour organiser l’envoi depuis mon compte Vinted : vous ne payez que l’expédition sur l’application (environ 1 €).",
       "modesNote": "Vous choisissez votre mode de livraison au moment du paiement."
     },
     "faq": {
       "title": "FAQ",
       "paymentQ": "Le paiement est-il prélevé tout de suite ?",
-      "paymentA": "Oui, votre carte est débitée immédiatement à la précommande — il n’y a pas d’étape de validation différée.",
-      "deadlineQ": "Jusqu’à quand puis-je précommander ?",
-      "deadlineA": "Il n’y a pas de date limite : le livre reste en vente tant qu’il reste des exemplaires de cette édition limitée à 300.",
+      "paymentA": "Oui, votre carte est débitée au moment de la commande. Le paiement est sécurisé par Stripe.",
+      "deadlineQ": "Jusqu’à quand le livre est-il en vente ?",
+      "deadlineA": "Le livre reste en vente tant qu’il reste des exemplaires de cette édition limitée à 300.",
       "deliveryQ": "Quand vais-je recevoir mon livre ?",
-      "deliveryA": "Le livre sera disponible à partir du 27 novembre 2026, jour du vernissage. Si vous avez choisi le retrait, il vous attend à l’exposition. Pour un envoi, je vous contacte pour l’organiser via Vinted : vous ne payez que l’expédition sur l’application (environ 1 €).",
+      "deliveryA": "Le livre est disponible dès maintenant. Si vous choisissez l’envoi, je vous contacte pour l’organiser via Vinted : vous ne payez que l’expédition sur l’application (environ 1 €).",
       "promoQ": "Comment fonctionne le code -10 % sur un tirage ?",
       "promoA": "Chaque achat d’un livre ou d’une formule vous donne un code promo personnel, envoyé dans l’e-mail de confirmation. Il offre -10 % sur un tirage photo de votre choix, à l’exposition à Paris (du 27 au 29 novembre 2026). Il est utilisable une fois.",
-      "goalQ": "Que se passe-t-il si l’objectif n’est pas atteint ?",
-      "goalA": "Votre livre sera imprimé et envoyé quoi qu’il arrive. Même si l’objectif n’est pas atteint, l’impression a bien lieu : les exemplaires restants seront mis en vente lors de l’exposition à Paris.",
       "contactQ": "Une autre question ?",
-      "contactA": "Répondez simplement à l’e-mail de confirmation reçu après votre précommande."
+      "contactA": "Répondez simplement à l’e-mail de confirmation reçu après votre commande."
     },
     "howItWorks": {
       "title": "Comment ça marche",
-      "p1": "Vous précommandez un ou plusieurs exemplaires du livre, seul ou avec des cartes postales, l’affiche de l’exposition ou un tirage. Le paiement est sécurisé par Stripe — aucune donnée bancaire ne transite par ce site.",
-      "p2": "Plus il y a de précommandes, plus le projet est solide : chaque exemplaire aide directement à financer l’impression."
+      "p1": "Vous achetez le livre, 39 € l’exemplaire. Le paiement est sécurisé par Stripe : aucune donnée bancaire ne transite par ce site.",
+      "p2": "Au moment du paiement, vous choisissez votre mode de livraison. Pour plusieurs exemplaires, il suffit de passer plusieurs commandes, ou de nous écrire."
     },
     "form": {
       "genericError": "Une erreur est survenue. Réessayez dans un instant.",
@@ -482,13 +480,13 @@
       "increaseQuantity": "Augmenter la quantité",
       "donationAmountLabel": "Montant du don",
       "submitting": "Envoi…",
-      "preorder": "Précommander",
+      "preorder": "Acheter le livre",
       "donate": "Faire un don",
       "addMessage": "+ Laisser un message sur la page (facultatif)",
       "publicNameLabel": "Nom affiché",
       "publicNamePlaceholder": "Anonyme si vide",
       "publicMessageLabel": "Votre message",
-      "publicMessageHelp": "Visible par tous dans la liste des précommandes.",
+      "publicMessageHelp": "Visible par tous dans la liste des commandes.",
       "upsell": {
         "eyebrow": "Soutenir l’exposition",
         "title": "Un petit coup de pouce pour l’expo ?",
@@ -506,11 +504,11 @@
       }
     },
     "contributions": {
-      "title": "{count, plural, =0 {Les précommandes} one {# précommande} other {# précommandes}}",
+      "title": "{count, plural, =0 {Les commandes} one {# commande} other {# commandes}}",
       "anonymous": "Une personne anonyme",
-      "choseTier": "a précommandé",
+      "choseTier": "a commandé",
       "donated": "a fait un don",
-      "empty": "Aucune précommande pour l’instant. Soyez la première personne à précommander le livre."
+      "empty": "Aucune commande pour l’instant."
     },
     "steps": {
       "title": "Les étapes de la prévente",
@@ -539,14 +537,13 @@
       "titleLabel": "1 Mère, 1 Fils, 1 Rêve"
     },
     "product": {
-      "eyebrow": "Précommande",
+      "eyebrow": "Disponible",
       "name": "Le livre",
       "tagline": "112 pages · deux regards, celui d’une mère et celui de son fils.",
       "earlyBirdLeft": "{count, plural, one {Prix early bird · plus que # exemplaire} other {Prix early bird · plus que # exemplaires}}",
-      "cta": "Précommander le livre",
-      "reassurance": "Paiement sécurisé · Livraison gratuite",
+      "cta": "Acheter le livre",
+      "reassurance": "Paiement sécurisé par Stripe",
       "imageAlt": "Le livre « 1 Mère, 1 Fils, 1 Rêve »",
-      "formulasHint": "Seul, ou avec cartes postales, affiche ou tirage.",
       "gift": "Offert : -10 % sur un tirage à l’exposition"
     },
     "chooser": {
@@ -595,12 +592,12 @@
     }
   },
   "bookPreorderSucces": {
-    "metaTitle": "Précommande confirmée",
+    "metaTitle": "Commande confirmée",
     "eyebrow": "Merci",
-    "title": "Votre précommande est confirmée.",
+    "title": "Votre commande est confirmée.",
     "body": "Un e-mail de confirmation vient de vous être envoyé, avec votre code de -10 % sur un tirage à l’exposition. Vous serez tenu·e informé·e de l’avancée du projet.",
-    "note": "Une question sur votre précommande ? Répondez simplement à l’e-mail de confirmation.",
-    "cta": "Retour à la précommande"
+    "note": "Une question sur votre commande ? Répondez simplement à l’e-mail de confirmation.",
+    "cta": "Retour au livre"
   },
   "journey": {
     "day": "Jour {day}",
@@ -635,10 +632,10 @@
   "bookPopIn": {
     "imageAlt": "La couverture du livre « 1 Mère, 1 Fils, 1 Rêve »",
     "close": "Fermer",
-    "eyebrow": "Précommande ouverte",
-    "title": "Notre livre est en précommande",
+    "eyebrow": "Disponible",
+    "title": "Notre livre est disponible",
     "body": "1 Mère, 1 Fils, 1 Rêve : notre voyage de Paris à Cape Town en 112 pages, deux regards. Édition limitée à 300 exemplaires, tant qu’il en reste.",
-    "cta": "Précommander le livre",
+    "cta": "Découvrir le livre",
     "discover": "Découvrir le livre",
     "later": "Plus tard",
     "eyebrowBefore": "Bientôt",

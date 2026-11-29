@@ -3,14 +3,12 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Book3D } from '@/components/book-preorder/Book3D';
-import { BookOfferPanel, FORMULAS_PATH } from '@/components/book-preorder/BookOfferPanel';
+import { BookOfferPanel, BUY_ANCHOR } from '@/components/book-preorder/BookOfferPanel';
 import { BookSlideshow } from '@/components/book-preorder/BookSlideshow';
-import { BudgetBreakdown } from '@/components/book-preorder/BudgetBreakdown';
 import { ContributionsList } from '@/components/book-preorder/ContributionsList';
 import { Faq } from '@/components/book-preorder/Faq';
 import { LoopVideo } from '@/components/book-preorder/LoopVideo';
 import { PreorderCountdown, PreorderGate } from '@/components/book-preorder/PreorderCountdown';
-import { PreorderSteps } from '@/components/book-preorder/PreorderSteps';
 import { ShareButton } from '@/components/book-preorder/ShareButton';
 import { ShippingInfo } from '@/components/book-preorder/ShippingInfo';
 import { SimulationBanner } from '@/components/book-preorder/SimulationBanner';
@@ -18,10 +16,10 @@ import { StickyTabNav } from '@/components/book-preorder/StickyTabNav';
 import { Container } from '@/components/ui/Container';
 import { HandwrittenTitle } from '@/components/ui/HandwrittenTitle';
 import { Prose } from '@/components/ui/Prose';
-import { Link } from '@/i18n/navigation';
 import { BOOK_PRINT_RUN } from '@/lib/book-preorder/config';
 import { BOOK_PREORDER_PAGE_DISABLED } from '@/lib/book-preorder/flags';
 import { loadPreorderData } from '@/lib/book-preorder/page-data';
+import { isCheckoutEnabled } from '@/lib/env';
 import { formatPrice } from '@/lib/format';
 import { pageAlternates } from '@/i18n/alternates';
 
@@ -57,9 +55,9 @@ export async function generateMetadata({
 }
 
 /**
- * Page 1 de la précommande : le livre. Un seul article mis en avant, visible
- * sans défiler, avec un seul bouton qui mène au choix de la formule (page 2).
- * Le reste de la page raconte le livre.
+ * Page du livre (en vente depuis le vernissage, après la précommande). Un seul
+ * article, « Le livre » à 39 €, visible sans défiler, avec son formulaire
+ * d'achat (quantité, don facultatif pour l'expo, puis paiement Stripe). Le reste de la page raconte le livre.
  */
 export default async function BookPreorderPage({
   searchParams,
@@ -71,26 +69,27 @@ export default async function BookPreorderPage({
   // Simulation locale uniquement : en production, l'URL n'est jamais lue
   // (la page reste mise en cache).
   const devParams = process.env.NODE_ENV === 'development' ? await searchParams : {};
-  const { simulated, progress, contributions, stepState, offer, closed, daysLeft, phase } = await loadPreorderData(
+  const { simulated, progress, contributions, offer, closed, daysLeft, phase } = await loadPreorderData(
     devParams.simulation,
     devParams.cloture,
   );
 
   const t = await getTranslations('bookPreorder');
   const photos = await getTranslations('notreAventure');
-  const ctaHref = simulated !== null ? `${FORMULAS_PATH}?simulation=${simulated}` : FORMULAS_PATH;
+  // Les boutons de la page ramènent au formulaire d'achat, en haut.
+  const ctaHref = `#${BUY_ANCHOR}`;
 
   // Bouton repris à la fin des sections longues (absent une fois la précommande close,
   // remplacé par rien avant l'ouverture : le compte à rebours est déjà en haut).
   const inlineCta = closed ? null : (
     <PreorderGate serverPhase={phase} fallback={null}>
     <div className="mt-10">
-      <Link
+      <a
         href={ctaHref}
         className="inline-flex min-h-12 items-center justify-center bg-brand px-8 text-xs font-medium tracking-[0.24em] text-paper uppercase transition-[background-color,transform] duration-200 hover:bg-brand-hover active:scale-[0.98]"
       >
         {t('product.cta')}
-      </Link>
+      </a>
     </div>
     </PreorderGate>
   );
@@ -142,8 +141,7 @@ export default async function BookPreorderPage({
 
               <BookOfferPanel
                 offer={offer}
-                count={progress.bookUnitsTotal}
-                stepState={stepState}
+                checkoutEnabled={isCheckoutEnabled()}
                 ordersCount={progress.pledgesCount}
                 closed={closed}
                 daysLeft={daysLeft}
@@ -194,31 +192,15 @@ export default async function BookPreorderPage({
               </figure>
             </section>
 
-            {/* 2. Pourquoi précommander : financer l'impression, et surtout savoir combien imprimer. */}
-            <section className="space-y-12">
-              <div>
-                <h2 className="font-display text-3xl font-light text-paper sm:text-4xl">{t('preorderWhy.title')}</h2>
-                <div className="mt-6">
-                  <Prose>
-                    <p>{t('preorderWhy.p1')}</p>
-                    <p>{t('preorderWhy.p2')}</p>
-                  </Prose>
-                </div>
+            {/* 2. Pourquoi ce prix. */}
+            <section>
+              <h2 className="font-display text-3xl font-light text-paper sm:text-4xl">{t('priceWhy.title')}</h2>
+              <div className="mt-6">
+                <Prose>
+                  <p>{t('priceWhy.p1')}</p>
+                  <p>{t('priceWhy.p2')}</p>
+                </Prose>
               </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-paper">{t('priceWhy.title')}</h3>
-                <div className="mt-4">
-                  <Prose>
-                    <p>{t('priceWhy.p1')}</p>
-                    <p>{t('priceWhy.p2')}</p>
-                  </Prose>
-                </div>
-              </div>
-
-              <BudgetBreakdown />
-
-              <PreorderSteps count={progress.bookUnitsTotal} stepState={stepState} />
 
               {inlineCta}
             </section>
@@ -297,13 +279,13 @@ export default async function BookPreorderPage({
                       </div>
                     }
                   >
-                    <Link
+                    <a
                       href={ctaHref}
                       className="mt-5 flex min-h-12 items-center justify-center bg-brand px-4 text-[0.6875rem] font-medium tracking-[0.2em] text-paper uppercase transition-[background-color,transform] duration-200 hover:bg-brand-hover active:scale-[0.98]"
                     >
                       {t('product.cta')}
-                    </Link>
-                    <p className="mt-3 text-center text-[0.6875rem] text-paper-faint">{t('product.formulasHint')}</p>
+                    </a>
+                    <p className="mt-3 text-center text-[0.6875rem] text-paper-faint">{t('product.reassurance')}</p>
                   </PreorderGate>
                   <p className="mt-4 border-t border-ink-line pt-3 text-center text-xs text-paper-dim">
                     {daysLeft === null

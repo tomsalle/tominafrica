@@ -153,7 +153,7 @@ export function BookPopIn() {
           ) : null}
 
           <Link
-            href={before ? '/precommande-livre' : '/precommande-livre/formules'}
+            href="/precommande-livre"
             onClick={dismiss}
             className="mt-6 flex min-h-12 w-full items-center justify-center bg-brand px-6 text-[0.6875rem] font-medium tracking-[0.24em] text-paper uppercase transition-[background-color,transform] duration-200 hover:bg-brand-hover active:scale-[0.98]"
           >

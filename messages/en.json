@@ -22,7 +22,7 @@
     "exhibition": "Exhibition",
     "exhibitionDates": "27 — 29 Nov.",
     "book": "The book",
-    "bookBadge": "Pre-order"
+    "bookBadge": "Available"
   },
   "footer": {
     "legalNav": "Legal information",
@@ -187,7 +187,7 @@
     "welcomeP1": "Through this book, we don’t just want to show you the landscapes of an exceptional continent. We want to take you along to share the daily life of the people who welcomed us, the stories they entrusted to us, and the emotions that turned this crossing into a deeply human adventure.",
     "bookEyebrow": "The book",
     "bookP1": "A photography book will tell the story of these six months on the road, coming soon.",
-    "preorderCta": "Pre-order the book",
+    "preorderCta": "Buy the book",
     "preorderSoon": "Pre-orders coming soon",
     "exhibitionEyebrow": "The exhibition",
     "exhibitionP1": "November 27–29, 2026, at Mecanicus (70 avenue Jean Moulin, 75014 Paris), built around the photographs from this crossing, cars, videos from the trip, and the launch of our book. Opening night on Friday, November 27.",
@@ -342,20 +342,20 @@
     "deliveryFieldLabel": "Delivery method",
     "deliveryPickup": "Pick up at the exhibition (Paris, 27–29 Nov.) — free",
     "deliveryVinted": "Shipping via Vinted — about €1 paid on the app",
-    "closed": "The pre-order is closed.",
+    "closed": "The book is no longer on sale.",
     "extraDonationName": "Donation to set up the exhibition",
     "notYetOpen": "Pre-order opens on Friday 16 October at 12 pm (Paris time)."
   },
   "bookPreorder": {
-    "metaTitle": "Pre-order the book",
-    "metaDescription": "Pre-order Tom in Africa’s photography book — limited edition, crowdfunded.",
+    "metaTitle": "The book “1 Mother, 1 Son, 1 Dream”",
+    "metaDescription": "Tom in Africa’s photography book, 1 Mother, 1 Son, 1 Dream: 112 pages, limited edition of 300 copies, €39.",
     "nav": {
       "book": "The book",
       "faq": "FAQ",
-      "cta": "Pre-order"
+      "cta": "Buy"
     },
     "hero": {
-      "eyebrow": "Pre-order",
+      "eyebrow": "Available",
       "title": "1 Mother, 1 Son, 1 Dream",
       "subtitle": "The book of the journey!"
     },
@@ -395,7 +395,7 @@
       "format": "Format: 22 × 29.7 cm, slightly larger than A4: ideal to take anywhere without damaging it",
       "printRun": "Print run: {count} copies, limited edition",
       "deadline": "Pre-order ends: 20 November 2026",
-      "delivery": "Available from 27 November 2026, the opening night of the exhibition in Paris"
+      "delivery": "Available now"
     },
     "budget": {
       "title": "What pre-orders pay for",
@@ -448,32 +448,30 @@
     },
     "shipping": {
       "title": "Shipping",
-      "estimateLabel": "Estimated delivery date",
-      "estimate": "November 27, 2026, the day of the exhibition’s opening night in Paris",
+      "estimateLabel": "Availability",
+      "estimate": "Available now",
       "modesTitle": "Shipping methods",
       "modesPickup": "Pick up at the exhibition — free. Your book will be waiting for you at Mecanicus (Paris 14th), 27 — 29 November 2026.",
-      "modesVinted": "Shipping via Vinted — no shipping fee on this site. After your pre-order, I will get in touch to arrange shipping from my Vinted account: you only pay the delivery on the app (about €1).",
+      "modesVinted": "Shipping via Vinted — no shipping fee on this site. After your order, I will get in touch to arrange shipping from my Vinted account: you only pay the delivery on the app (about €1).",
       "modesNote": "You choose your delivery method at checkout."
     },
     "faq": {
       "title": "FAQ",
       "paymentQ": "Is payment taken right away?",
-      "paymentA": "Yes, your card is charged immediately when you pre-order — there’s no deferred confirmation step.",
-      "deadlineQ": "Until when can I pre-order?",
-      "deadlineA": "There is no deadline: the book stays on sale as long as copies of this limited edition of 300 remain.",
+      "paymentA": "Yes, your card is charged when you order. Payment is secured by Stripe.",
+      "deadlineQ": "Until when is the book on sale?",
+      "deadlineA": "The book stays on sale as long as copies of this limited edition of 300 remain.",
       "deliveryQ": "When will I receive my book?",
-      "deliveryA": "The book will be available from 27 November 2026, the opening night. If you chose pick-up, it will be waiting for you at the exhibition. For shipping, I will get in touch to arrange it via Vinted: you only pay the delivery on the app (about €1).",
+      "deliveryA": "The book is available now. If you choose shipping, I will get in touch to arrange it via Vinted: you only pay the delivery on the app (about €1).",
       "promoQ": "How does the 10% print code work?",
       "promoA": "Every purchase of a book or an option gives you a personal promo code, sent in the confirmation email. It gives 10% off a photo print of your choice at the exhibition in Paris (27 — 29 November 2026). It can be used once.",
-      "goalQ": "What happens if the goal isn’t reached?",
-      "goalA": "Your book will be printed and shipped no matter what. Even if the goal isn’t reached, the printing still goes ahead: the remaining copies will be sold at the exhibition in Paris.",
       "contactQ": "Another question?",
-      "contactA": "Just reply to the confirmation e-mail you received after pre-ordering."
+      "contactA": "Just reply to the confirmation e-mail you received after ordering."
     },
     "howItWorks": {
       "title": "How it works",
-      "p1": "You pre-order one or more copies of the book, on its own or with postcards, the exhibition poster or a print. Payment is secured by Stripe — no card details ever pass through this site.",
-      "p2": "The more pre-orders, the stronger the project: every copy directly helps fund the printing."
+      "p1": "You buy the book, €39 per copy. Payment is secured by Stripe — no card details ever pass through this site.",
+      "p2": "You choose your delivery method at checkout. For several copies, simply place several orders, or write to us."
     },
     "form": {
       "genericError": "Something went wrong. Please try again in a moment.",
@@ -482,13 +480,13 @@
       "increaseQuantity": "Increase quantity",
       "donationAmountLabel": "Donation amount",
       "submitting": "Sending…",
-      "preorder": "Pre-order",
+      "preorder": "Buy the book",
       "donate": "Donate",
       "addMessage": "+ Leave a message on the page (optional)",
       "publicNameLabel": "Display name",
       "publicNamePlaceholder": "Anonymous if left blank",
       "publicMessageLabel": "Your message",
-      "publicMessageHelp": "Visible to everyone in the pre-order list.",
+      "publicMessageHelp": "Visible to everyone in the list of orders.",
       "upsell": {
         "eyebrow": "Support the exhibition",
         "title": "A little boost for the exhibition?",
@@ -506,11 +504,11 @@
       }
     },
     "contributions": {
-      "title": "{count, plural, =0 {Pre-orders} one {# pre-order} other {# pre-orders}}",
+      "title": "{count, plural, =0 {Orders} one {# order} other {# orders}}",
       "anonymous": "Someone anonymous",
-      "choseTier": "pre-ordered",
+      "choseTier": "ordered",
       "donated": "made a donation",
-      "empty": "No pre-orders yet. Be the first to pre-order the book."
+      "empty": "No orders yet."
     },
     "steps": {
       "title": "Pre-order steps",
@@ -539,14 +537,13 @@
       "titleLabel": "1 Mother, 1 Son, 1 Dream"
     },
     "product": {
-      "eyebrow": "Pre-order",
+      "eyebrow": "Available",
       "name": "The book",
       "tagline": "112 pages · two perspectives, a mother’s and her son’s.",
       "earlyBirdLeft": "{count, plural, one {Early bird price · only # copy left} other {Early bird price · only # copies left}}",
-      "cta": "Pre-order the book",
-      "reassurance": "Secure payment · Free delivery",
+      "cta": "Buy the book",
+      "reassurance": "Secure payment by Stripe",
       "imageAlt": "The book “1 Mother, 1 Son, 1 Dream”",
-      "formulasHint": "On its own, or with postcards, the poster or a print.",
       "gift": "Free gift: 10% off a print at the exhibition"
     },
     "chooser": {
@@ -595,12 +592,12 @@
     }
   },
   "bookPreorderSucces": {
-    "metaTitle": "Pre-order confirmed",
+    "metaTitle": "Order confirmed",
     "eyebrow": "Thank you",
-    "title": "Your pre-order is confirmed.",
+    "title": "Your order is confirmed.",
     "body": "A confirmation email is on its way, with your code for 10% off a print at the exhibition. We will keep you posted on the project.",
-    "note": "A question about your pre-order? Just reply to the confirmation e-mail.",
-    "cta": "Back to the pre-order page"
+    "note": "A question about your order? Just reply to the confirmation e-mail.",
+    "cta": "Back to the book"
   },
   "journey": {
     "day": "Day {day}",
@@ -635,10 +632,10 @@
   "bookPopIn": {
     "imageAlt": "The cover of the book “1 Mother, 1 Son, 1 Dream”",
     "close": "Close",
-    "eyebrow": "Pre-order open",
-    "title": "Our book is available for pre-order",
+    "eyebrow": "Available",
+    "title": "Our book is available",
     "body": "1 Mother, 1 Son, 1 Dream: our journey from Paris to Cape Town in 112 pages, two perspectives. Limited edition of 300 copies, while they last.",
-    "cta": "Pre-order the book",
+    "cta": "Discover the book",
     "discover": "Discover the book",
     "later": "Later",
     "eyebrowBefore": "Coming soon",

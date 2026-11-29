@@ -1,30 +1,30 @@
 import { useTranslations } from 'next-intl';
-import { FundingProgress } from '@/components/book-preorder/FundingProgress';
 import { PreorderCountdown, PreorderGate } from '@/components/book-preorder/PreorderCountdown';
+import { TierPledgeForm } from '@/components/book-preorder/TierPledgeForm';
 import { CalendarIcon, GiftIcon, UsersIcon } from '@/components/book-preorder/icons';
-import { Link } from '@/i18n/navigation';
-import { BOOK_PRINT_RUN, type PreorderPhase, type PreorderStepState } from '@/lib/book-preorder/config';
+import { BOOK_PRINT_RUN, type PreorderPhase } from '@/lib/book-preorder/config';
 import type { BookOffer } from '@/lib/book-preorder/page-data';
+import { isExhibitionUpcoming } from '@/lib/exhibition/event';
 import { formatPrice } from '@/lib/format';
 
-export const FORMULAS_PATH = '/precommande-livre/formules';
+/** Ancre du formulaire d'achat : les autres boutons de la page y ramènent. */
+export const BUY_ANCHOR = 'acheter';
 
 /**
- * L'article mis en avant dès l'arrivée : le livre, son prix, un seul bouton.
- * Le choix des formules (cartes, affiche, duo…) se fait sur la page suivante.
+ * L'article mis en avant dès l'arrivée : le livre, son prix, la quantité et
+ * un seul bouton. Au clic, la proposition d'ajouter un don pour l'exposition,
+ * puis le paiement Stripe.
  */
 export function BookOfferPanel({
   offer,
-  count,
-  stepState,
+  checkoutEnabled,
   ordersCount,
   closed,
   daysLeft,
   phase,
 }: {
   offer: BookOffer | null;
-  count: number;
-  stepState: PreorderStepState;
+  checkoutEnabled: boolean;
   ordersCount: number;
   closed: boolean;
   /** null : précommande sans date de fin. */
@@ -72,24 +72,25 @@ export function BookOfferPanel({
           }
         >
           <>
-            <Link
-              href={FORMULAS_PATH}
-              className="mt-5 flex min-h-14 items-center justify-center bg-brand px-6 text-xs font-medium tracking-[0.24em] text-paper uppercase transition-[background-color,transform] duration-200 hover:bg-brand-hover active:scale-[0.98]"
-            >
-              {t('product.cta')}
-            </Link>
+            {offer ? (
+              <div id={BUY_ANCHOR} className="mt-5 scroll-mt-40">
+                <TierPledgeForm tier={offer.tier} checkoutEnabled={checkoutEnabled} soldOut={false} phase={phase} />
+              </div>
+            ) : null}
             <p className="mt-3 text-center text-xs text-paper-faint">{t('product.reassurance')}</p>
-            <p className="mt-4 flex items-center justify-center gap-2 text-sm text-paper">
-              <GiftIcon className="size-4 shrink-0 text-brand-text" />
-              {t('product.gift')}
-            </p>
+            {/* Le code -10 % est annoncé « valable à l'exposition » : plus mis en avant après. */}
+            {isExhibitionUpcoming() ? (
+              <p className="mt-4 flex items-center justify-center gap-2 text-sm text-paper">
+                <GiftIcon className="size-4 shrink-0 text-brand-text" />
+                {t('product.gift')}
+              </p>
+            ) : null}
           </>
         </PreorderGate>
       )}
 
       <div className="mt-8 border-t border-ink-line pt-6">
-        <FundingProgress count={count} stepState={stepState} />
-        <p className="mt-4 flex items-center gap-2 text-sm text-paper-dim">
+        <p className="flex items-center gap-2 text-sm text-paper-dim">
           <UsersIcon className="size-5 text-paper-faint" />
           {t('progress.ordersCount', { count: ordersCount })}
         </p>

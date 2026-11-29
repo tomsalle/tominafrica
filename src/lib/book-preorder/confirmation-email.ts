@@ -37,11 +37,11 @@ export function bookPreorderConfirmationEmail(input: ConfirmationInput): { subje
         : `Delivery: pick-up at the exhibition\nYour book will be waiting for you at the exhibition: ${ADDRESS}, 27 — 29 November 2026 (opening night on Friday 27 November).`;
 
     return {
-      subject: isDonation ? 'Thank you for your donation — 1 Mother, 1 Son, 1 Dream' : 'Your pre-order of “1 Mother, 1 Son, 1 Dream” is confirmed',
+      subject: isDonation ? 'Thank you for your donation — 1 Mother, 1 Son, 1 Dream' : 'Your order of “1 Mother, 1 Son, 1 Dream” is confirmed',
       text: [
         `Hello${firstName ? ` ${firstName}` : ''},`,
         '',
-        isDonation ? 'Thank you! Your donation has been received.' : 'Thank you! Your pre-order is confirmed.',
+        isDonation ? 'Thank you! Your donation has been received.' : 'Thank you! Your order is confirmed.',
         '',
         `Item: ${tierName}`,
         ...(isDonation ? [] : [`Quantity: ${quantity}`]),
@@ -49,7 +49,6 @@ export function bookPreorderConfirmationEmail(input: ConfirmationInput): { subje
         `Amount paid: ${euros(amountCents, locale)}`,
         '',
         next,
-        ...(isDonation ? [] : ['', 'Estimated delivery: 27 November 2026, the opening night of the exhibition in Paris.']),
         ...(expoPromoCode
           ? [
               '',
@@ -74,11 +73,11 @@ export function bookPreorderConfirmationEmail(input: ConfirmationInput): { subje
       : `Livraison : retrait à l’exposition\nVotre livre vous attendra à l’exposition : ${ADDRESS}, du 27 au 29 novembre 2026 (vernissage le vendredi 27 novembre).`;
 
   return {
-    subject: isDonation ? 'Merci pour votre don — 1 Mère, 1 Fils, 1 Rêve' : 'Votre précommande du livre « 1 Mère, 1 Fils, 1 Rêve » est confirmée',
+    subject: isDonation ? 'Merci pour votre don — 1 Mère, 1 Fils, 1 Rêve' : 'Votre commande du livre « 1 Mère, 1 Fils, 1 Rêve » est confirmée',
     text: [
       `Bonjour${firstName ? ` ${firstName}` : ''},`,
       '',
-      isDonation ? 'Merci ! Votre don est bien reçu.' : 'Merci ! Votre précommande est bien enregistrée.',
+      isDonation ? 'Merci ! Votre don est bien reçu.' : 'Merci ! Votre commande est bien enregistrée.',
       '',
       `Article : ${tierName}`,
       ...(isDonation ? [] : [`Quantité : ${quantity}`]),
@@ -86,7 +85,6 @@ export function bookPreorderConfirmationEmail(input: ConfirmationInput): { subje
       `Montant payé : ${euros(amountCents, locale)}`,
       '',
       next,
-      ...(isDonation ? [] : ['', 'Livraison estimée : 27 novembre 2026, jour du vernissage de l’exposition à Paris.']),
       ...(expoPromoCode
         ? [
             '',
