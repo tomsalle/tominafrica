@@ -224,7 +224,7 @@
     "poster": {
       "eyebrow": "A keepsake",
       "title": "The exhibition poster",
-      "body": "The official exhibition poster, A2 size (42 × 59.4 cm). To remember these three days, or to give as a gift.",
+      "body": "The official exhibition poster, 40 × 60 cm. To remember these three days, or to give as a gift.",
       "cta": "Buy the poster",
       "note": "Secure payment by Stripe · shipping via Vinted (about €1)"
     },
@@ -476,8 +476,8 @@
         "description": "You support the project, with no fixed reward — thank you."
       },
       "affiche-expo": {
-        "name": "The exhibition poster (A2)",
-        "description": "The official exhibition poster, A2 size (42 × 59.4 cm)."
+        "name": "The exhibition poster (40 × 60 cm)",
+        "description": "The official exhibition poster, 40 × 60 cm."
       }
     },
     "shipping": {

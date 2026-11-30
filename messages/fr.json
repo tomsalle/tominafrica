@@ -224,7 +224,7 @@
     "poster": {
       "eyebrow": "En souvenir",
       "title": "L’affiche de l’exposition",
-      "body": "L’affiche officielle de l’exposition, au format A2 (42 × 59,4 cm). Pour garder une trace de ces trois jours, ou pour l’offrir.",
+      "body": "L’affiche officielle de l’exposition, au format 40 × 60 cm. Pour garder une trace de ces trois jours, ou pour l’offrir.",
       "cta": "Acheter l’affiche",
       "note": "Paiement sécurisé par Stripe · envoi via Vinted (environ 1 €)"
     },
@@ -476,8 +476,8 @@
         "description": "Vous soutenez le projet, sans contrepartie fixe — merci."
       },
       "affiche-expo": {
-        "name": "L’affiche de l’exposition (A2)",
-        "description": "L’affiche officielle de l’exposition, au format A2 (42 × 59,4 cm)."
+        "name": "L’affiche de l’exposition (40 × 60 cm)",
+        "description": "L’affiche officielle de l’exposition, au format 40 × 60 cm."
       }
     },
     "shipping": {

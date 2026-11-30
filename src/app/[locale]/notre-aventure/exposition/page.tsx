@@ -40,8 +40,9 @@ export async function generateMetadata({
 
 /**
  * L'exposition de Paris est terminée (27 — 29 novembre 2026) : page de
- * remerciement. Le bilan en chiffres, quelques photos accrochées, l'affiche
- * à acheter en souvenir, et l'inscription pour la prochaine exposition.
+ * remerciement. L'affiche à acheter en souvenir juste sous le merci, puis le
+ * bilan en chiffres, quelques photos accrochées, et l'inscription pour la
+ * prochaine exposition.
  */
 export default async function ExpositionPage() {
   const t = await getTranslations('expositionPage');
@@ -109,7 +110,43 @@ export default async function ExpositionPage() {
           <p className="mt-6 font-display text-2xl font-light text-paper italic">{t('signature')}</p>
         </header>
 
-        {/* 2. Le bilan en chiffres. */}
+        {/* 2. L'affiche, en souvenir : juste sous le merci. */}
+        {poster ? (
+          <section
+            aria-labelledby="affiche-titre"
+            className="mt-16 grid grid-cols-1 items-center gap-10 border border-ink-line bg-ink-soft p-6 sm:p-10 lg:grid-cols-[18rem_1fr] lg:gap-16"
+          >
+            <div
+              className="relative mx-auto w-full max-w-[16rem] overflow-hidden lg:max-w-none"
+              style={{ aspectRatio: EXHIBITION.poster.width / EXHIBITION.poster.height }}
+            >
+              <Image
+                src={EXHIBITION.poster.src}
+                alt={t('posterAlt')}
+                fill
+                sizes="(min-width: 1024px) 18rem, 16rem"
+                className="object-contain"
+              />
+            </div>
+            <div className="max-w-xl">
+              <p className="eyebrow">{t('poster.eyebrow')}</p>
+              <h2 id="affiche-titre" className="mt-3 font-display text-3xl font-light sm:text-4xl">
+                {t('poster.title')}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-paper-dim">{t('poster.body')}</p>
+              <p className="mt-6 font-display text-4xl font-light text-paper tabular-nums">{formatPrice(poster.price_cents)}</p>
+              <a
+                href={posterHref}
+                className="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-brand px-8 text-xs font-medium tracking-[0.24em] text-paper uppercase transition-[background-color,transform] duration-200 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper active:scale-[0.98] sm:w-auto"
+              >
+                {t('poster.cta')}
+              </a>
+              <p className="mt-3 text-xs text-paper-faint">{t('poster.note')}</p>
+            </div>
+          </section>
+        ) : null}
+
+        {/* 3. Le bilan en chiffres. */}
         <section aria-labelledby="bilan-titre" className="mt-20">
           <h2 id="bilan-titre" className="sr-only">
             {t('stats.title')}
@@ -130,7 +167,7 @@ export default async function ExpositionPage() {
           </dl>
         </section>
 
-        {/* 3. Quelques photos accrochées, toujours en vente en tirage d'art. */}
+        {/* 4. Quelques photos accrochées, toujours en vente en tirage d'art. */}
         {featured.length > 0 ? (
           <section aria-labelledby="photos-titre" className="mt-20">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -167,42 +204,6 @@ export default async function ExpositionPage() {
                 </li>
               ))}
             </ul>
-          </section>
-        ) : null}
-
-        {/* 4. L'affiche, en souvenir. */}
-        {poster ? (
-          <section
-            aria-labelledby="affiche-titre"
-            className="mt-24 grid grid-cols-1 items-center gap-10 border border-ink-line bg-ink-soft p-6 sm:p-10 lg:grid-cols-[18rem_1fr] lg:gap-16"
-          >
-            <div
-              className="relative mx-auto w-full max-w-[16rem] overflow-hidden lg:max-w-none"
-              style={{ aspectRatio: EXHIBITION.poster.width / EXHIBITION.poster.height }}
-            >
-              <Image
-                src={EXHIBITION.poster.src}
-                alt={t('posterAlt')}
-                fill
-                sizes="(min-width: 1024px) 18rem, 16rem"
-                className="object-contain"
-              />
-            </div>
-            <div className="max-w-xl">
-              <p className="eyebrow">{t('poster.eyebrow')}</p>
-              <h2 id="affiche-titre" className="mt-3 font-display text-3xl font-light sm:text-4xl">
-                {t('poster.title')}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-paper-dim">{t('poster.body')}</p>
-              <p className="mt-6 font-display text-4xl font-light text-paper tabular-nums">{formatPrice(poster.price_cents)}</p>
-              <a
-                href={posterHref}
-                className="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-brand px-8 text-xs font-medium tracking-[0.24em] text-paper uppercase transition-[background-color,transform] duration-200 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper active:scale-[0.98] sm:w-auto"
-              >
-                {t('poster.cta')}
-              </a>
-              <p className="mt-3 text-xs text-paper-faint">{t('poster.note')}</p>
-            </div>
           </section>
         ) : null}
 
