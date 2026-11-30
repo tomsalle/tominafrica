@@ -110,12 +110,13 @@ export function isExhibitionUpcoming(now = new Date()): boolean {
 
 /**
  * Bilan de l'exposition de Paris, affiché sur la page de remerciement une fois
- * l'exposition terminée. Chiffres arrêtés le 30/11/2026 : inscriptions uniques
- * (même e-mail et même prénom comptés une fois), photographies accrochées.
+ * l'exposition terminée. Chiffres arrêtés le 30/11/2026 : personnes inscrites
+ * (938 inscriptions et leurs accompagnants), photographies accrochées.
  * Le nombre de livres, lui, est lu en direct.
  */
 export const EXHIBITION_RECAP = {
-  registrations: 938,
+  /** Personnes inscrites, accompagnants annoncés compris (chiffre donné par Tom). */
+  registrations: 1155,
   photographs: 30,
   countries: 18,
   /** Quelques photos de l'expo, en vignettes (même format 3:4). */

@@ -197,7 +197,7 @@
   },
   "expositionPage": {
     "metaTitle": "Exhibition in Paris: thank you!",
-    "metaDescription": "The exhibition “1 Mother, 1 Son, 1 Dream” took place at Mecanicus (Paris 14th), 27 — 29 November 2026: over 900 registrations, 30 photographs from a journey from Paris to Cape Town. Thank you! The poster is on sale, and you can be told about the next exhibition.",
+    "metaDescription": "The exhibition “1 Mother, 1 Son, 1 Dream” took place at Mecanicus (Paris 14th), 27 — 29 November 2026: over 1,100 people registered, 30 photographs from a journey from Paris to Cape Town. Thank you! The poster is on sale, and you can be told about the next exhibition.",
     "backLink": "← Our Journey",
     "eyebrow": "Exhibition closed · Paris, 27 — 29 November 2026",
     "title": "Thank you.",
@@ -207,8 +207,8 @@
     "eventName": "1 mother, 1 son, 1 dream — photography exhibition",
     "stats": {
       "title": "The exhibition in numbers",
-      "registrations": "registrations",
-      "registrationsDetail": "and a full opening night",
+      "registrations": "people registered",
+      "registrationsDetail": "guests included, and a full opening night",
       "photographs": "photographs on show",
       "photographsDetail": "two perspectives, a mother’s and her son’s",
       "books": "books already sold",

@@ -197,7 +197,7 @@
   },
   "expositionPage": {
     "metaTitle": "Exposition à Paris : merci !",
-    "metaDescription": "L’exposition « 1 Mère, 1 Fils, 1 Rêve » s’est tenue chez Mecanicus (Paris 14e), du 27 au 29 novembre 2026 : plus de 900 inscrits, 30 photographies d’un voyage de Paris au Cap. Merci ! L’affiche est en vente, et vous pouvez être prévenu de la prochaine exposition.",
+    "metaDescription": "L’exposition « 1 Mère, 1 Fils, 1 Rêve » s’est tenue chez Mecanicus (Paris 14e), du 27 au 29 novembre 2026 : plus de 1 100 personnes inscrites, 30 photographies d’un voyage de Paris au Cap. Merci ! L’affiche est en vente, et vous pouvez être prévenu de la prochaine exposition.",
     "backLink": "← Notre aventure",
     "eyebrow": "Exposition terminée · Paris, 27 — 29 novembre 2026",
     "title": "Merci.",
@@ -207,8 +207,8 @@
     "eventName": "1 mère, 1 fils, 1 rêve — exposition photographique",
     "stats": {
       "title": "L’exposition en chiffres",
-      "registrations": "inscriptions",
-      "registrationsDetail": "et un vernissage complet",
+      "registrations": "personnes inscrites",
+      "registrationsDetail": "accompagnants compris, et un vernissage complet",
       "photographs": "photographies exposées",
       "photographsDetail": "deux regards, celui d’une mère et celui de son fils",
       "books": "livres déjà partis",
