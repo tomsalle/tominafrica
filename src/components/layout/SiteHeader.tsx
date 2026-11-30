@@ -21,8 +21,8 @@ export function SiteHeader() {
   const count = cartCount(items);
 
   // Mis en avant (point rouge) : l'exposition jusqu'à sa date de fin, puis le
-  // livre tant que sa précommande est ouverte. L'exposition quitte le menu
-  // d'elle-même une fois passée.
+  // livre tant qu'il est en vente. Une fois passée, l'exposition reste dans le
+  // menu (page de remerciement), sans mise en avant.
   const exhibitionUpcoming = isExhibitionUpcoming();
   const preorderOpen = !isPreorderClosed();
   const NAV: { href: string; label: string; highlight: boolean; badge?: string }[] = [
@@ -34,9 +34,14 @@ export function SiteHeader() {
       highlight: preorderOpen && !exhibitionUpcoming,
       badge: preorderOpen ? t('bookBadge') : undefined,
     },
-    ...(exhibitionUpcoming
-      ? [{ href: EXHIBITION_PATH, label: t('exhibition'), highlight: true, badge: t('exhibitionDates') }]
-      : []),
+    // Avant la fin : mise en avant avec ses dates. Après : la page de
+    // remerciement reste dans le menu, sans point rouge.
+    {
+      href: EXHIBITION_PATH,
+      label: t('exhibition'),
+      highlight: exhibitionUpcoming,
+      badge: exhibitionUpcoming ? t('exhibitionDates') : undefined,
+    },
     { href: '/videos', label: t('videos'), highlight: false },
   ];
 

@@ -660,7 +660,15 @@
     "programme": "Les photographies du voyage, des voitures, les vidéos, la sortie du livre — et nos anecdotes, en direct.",
     "cta": "S’inscrire pour le week-end",
     "map": "Voir le lieu",
-    "posterAria": "Affiche de l’exposition — s’inscrire"
+    "posterAria": "Affiche de l’exposition — s’inscrire",
+    "past": {
+      "eyebrow": "Exposition terminée · Paris",
+      "title": "Merci d’être venus !",
+      "body": "Du 27 au 29 novembre, {count, number} personnes se sont inscrites pour venir voir nos photographies chez Mecanicus. Le bilan, quelques photos accrochées, et l’affiche de l’exposition en souvenir.",
+      "cta": "Voir le bilan de l’exposition",
+      "poster": "Acheter l’affiche · 25 €",
+      "posterAria": "Affiche de l’exposition — voir le bilan"
+    }
   },
   "bookPopIn": {
     "imageAlt": "La couverture du livre « 1 Mère, 1 Fils, 1 Rêve »",

@@ -660,7 +660,15 @@
     "programme": "Photographs from the journey, cars, the videos, the book launch — and our stories, told live.",
     "cta": "Register for the weekend",
     "map": "See the venue",
-    "posterAria": "Exhibition poster — register"
+    "posterAria": "Exhibition poster — register",
+    "past": {
+      "eyebrow": "Exhibition closed · Paris",
+      "title": "Thank you for coming!",
+      "body": "From 27 to 29 November, {count, number} people registered to see our photographs at Mecanicus. The highlights, a few of the photos on show, and the exhibition poster as a keepsake.",
+      "cta": "See the exhibition highlights",
+      "poster": "Buy the poster · €25",
+      "posterAria": "Exhibition poster — see the highlights"
+    }
   },
   "bookPopIn": {
     "imageAlt": "The cover of the book “1 Mother, 1 Son, 1 Dream”",
