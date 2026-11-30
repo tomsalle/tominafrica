@@ -5,7 +5,6 @@ import { NextExhibitionForm } from '@/components/exhibition/NextExhibitionForm';
 import { Container } from '@/components/ui/Container';
 import { pageAlternates } from '@/i18n/alternates';
 import { Link } from '@/i18n/navigation';
-import { BOOK_PRINT_RUN } from '@/lib/book-preorder/config';
 import { getBookPreorderProgress, getPublishedTiers } from '@/lib/book-preorder/queries';
 import { publicEnv } from '@/lib/env';
 import { EXHIBITION, EXHIBITION_PATH, EXHIBITION_RECAP } from '@/lib/exhibition/event';
@@ -62,7 +61,7 @@ export default async function ExpositionPage() {
   const stats = [
     { value: EXHIBITION_RECAP.registrations, label: t('stats.registrations'), detail: t('stats.registrationsDetail') },
     { value: EXHIBITION_RECAP.photographs, label: t('stats.photographs'), detail: t('stats.photographsDetail') },
-    { value: progress.bookUnitsTotal, label: t('stats.books'), detail: t('stats.booksDetail', { count: BOOK_PRINT_RUN }) },
+    { value: progress.bookUnitsTotal, label: t('stats.books'), detail: null },
     { value: EXHIBITION_RECAP.countries, label: t('stats.countries'), detail: t('stats.countriesDetail') },
   ];
 
@@ -161,7 +160,7 @@ export default async function ExpositionPage() {
                 <dd aria-hidden="true" className="mt-3 text-sm text-paper">
                   {stat.label}
                 </dd>
-                <dd className="mt-1 text-xs leading-relaxed text-paper-faint">{stat.detail}</dd>
+                {stat.detail ? <dd className="mt-1 text-xs leading-relaxed text-paper-faint">{stat.detail}</dd> : null}
               </div>
             ))}
           </dl>
