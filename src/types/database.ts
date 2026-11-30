@@ -301,6 +301,25 @@ export type Database = {
         Relationships: [];
       };
 
+      exhibition_waitlist: {
+        Row: {
+          id: string;
+          email: string;
+          first_name: string | null;
+          locale: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          email: string;
+          first_name?: string | null;
+          locale?: string;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['exhibition_waitlist']['Insert']>;
+        Relationships: [];
+      };
+
       book_preorder_tiers: {
         Row: {
           id: string;

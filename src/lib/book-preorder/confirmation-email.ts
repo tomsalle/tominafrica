@@ -14,6 +14,8 @@ type ConfirmationInput = {
   delivery: Delivery;
   expoPromoCode: string | null;
   extraDonationCents?: number;
+  /** false : un article sans livre (l'affiche de l'exposition). */
+  isBook?: boolean;
 };
 
 const euros = (cents: number, locale: 'fr' | 'en') =>
@@ -27,7 +29,7 @@ const ADDRESS = `${EXHIBITION.venue}, ${EXHIBITION.street}, ${EXHIBITION.postalC
  * Texte brut volontairement : lisible partout, rien à casser.
  */
 export function bookPreorderConfirmationEmail(input: ConfirmationInput): { subject: string; text: string } {
-  const { locale, firstName, tierName, quantity, amountCents, isDonation, delivery, expoPromoCode, extraDonationCents = 0 } = input;
+  const { locale, firstName, tierName, quantity, amountCents, isDonation, delivery, expoPromoCode, extraDonationCents = 0, isBook = true } = input;
 
   if (locale === 'en') {
     const next = isDonation
@@ -37,7 +39,7 @@ export function bookPreorderConfirmationEmail(input: ConfirmationInput): { subje
         : `Delivery: pick-up at the exhibition\nYour book will be waiting for you at the exhibition: ${ADDRESS}, 27 — 29 November 2026 (opening night on Friday 27 November).`;
 
     return {
-      subject: isDonation ? 'Thank you for your donation — 1 Mother, 1 Son, 1 Dream' : 'Your order of “1 Mother, 1 Son, 1 Dream” is confirmed',
+      subject: isDonation ? 'Thank you for your donation — 1 Mother, 1 Son, 1 Dream' : isBook ? 'Your order of “1 Mother, 1 Son, 1 Dream” is confirmed' : 'Your order is confirmed — 1 Mother, 1 Son, 1 Dream',
       text: [
         `Hello${firstName ? ` ${firstName}` : ''},`,
         '',
@@ -73,7 +75,7 @@ export function bookPreorderConfirmationEmail(input: ConfirmationInput): { subje
       : `Livraison : retrait à l’exposition\nVotre livre vous attendra à l’exposition : ${ADDRESS}, du 27 au 29 novembre 2026 (vernissage le vendredi 27 novembre).`;
 
   return {
-    subject: isDonation ? 'Merci pour votre don — 1 Mère, 1 Fils, 1 Rêve' : 'Votre commande du livre « 1 Mère, 1 Fils, 1 Rêve » est confirmée',
+    subject: isDonation ? 'Merci pour votre don — 1 Mère, 1 Fils, 1 Rêve' : isBook ? 'Votre commande du livre « 1 Mère, 1 Fils, 1 Rêve » est confirmée' : 'Votre commande est confirmée — 1 Mère, 1 Fils, 1 Rêve',
     text: [
       `Bonjour${firstName ? ` ${firstName}` : ''},`,
       '',

@@ -107,3 +107,17 @@ export const EXHIBITION_REGISTERED_KEY = 'tominafrica.exposition-inscrit.v1';
 export function isExhibitionUpcoming(now = new Date()): boolean {
   return now.toISOString().slice(0, 10) <= EXHIBITION.end;
 }
+
+/**
+ * Bilan de l'exposition de Paris, affiché sur la page de remerciement une fois
+ * l'exposition terminée. Chiffres arrêtés le 30/11/2026 : inscriptions uniques
+ * (même e-mail et même prénom comptés une fois), photographies accrochées.
+ * Le nombre de livres, lui, est lu en direct.
+ */
+export const EXHIBITION_RECAP = {
+  registrations: 938,
+  photographs: 30,
+  countries: 18,
+  /** Quelques photos de l'expo, en vignettes (même format 3:4). */
+  featuredSlugs: ['aissata', 'sekou', 'retour-du-marche', 'les-jumelles'],
+} as const;

@@ -196,22 +196,52 @@
     "viewVideosCta": "Voir les vidéos du voyage"
   },
   "expositionPage": {
-    "metaTitle": "Exposition à Paris, 27 — 29 novembre 2026",
-    "metaDescription": "Exposition photographique « 1 mère, 1 fils, 1 rêve » chez Mecanicus (Paris 14e), du 27 au 29 novembre 2026 : photographies d’un voyage de Paris au Cap, voitures, vidéos et sortie du livre. Inscription au vernissage.",
+    "metaTitle": "Exposition à Paris : merci !",
+    "metaDescription": "L’exposition « 1 Mère, 1 Fils, 1 Rêve » s’est tenue chez Mecanicus (Paris 14e), du 27 au 29 novembre 2026 : plus de 900 inscrits, 30 photographies d’un voyage de Paris au Cap. Merci ! L’affiche est en vente, et vous pouvez être prévenu de la prochaine exposition.",
     "backLink": "← Notre aventure",
-    "title": "L’exposition",
+    "eyebrow": "Exposition terminée · Paris, 27 — 29 novembre 2026",
+    "title": "Merci.",
+    "lead": "Pendant trois jours, chez Mecanicus, vous avez été bien plus nombreux que nous l’imaginions. Le vernissage a affiché complet, et il a fallu organiser des créneaux de visite le week-end pour que chacun puisse profiter des photos.",
+    "lead2": "Merci d’être venus, d’avoir pris le temps de lire les histoires derrière chaque visage, et d’être repartis avec un livre ou un tirage. Voir ces photographies sur un mur, entourées de vous, a été la plus belle façon de clore ce voyage.",
+    "signature": "Charlotte et Tom",
     "eventName": "1 mère, 1 fils, 1 rêve — exposition photographique",
-    "datesShort": "27 — 29.11.2026",
-    "datesLabel": "Dates",
-    "datesValue": "Du vendredi 27 au dimanche 29 novembre 2026",
-    "openingLabel": "Vernissage",
-    "openingValue": "Vendredi 27 novembre 2026 · complet",
-    "venueLabel": "Lieu",
-    "programmeLabel": "Au programme",
-    "programmeValue": "Les photographies du voyage, des voitures — en collaboration avec le lieu qui nous accueille —, les vidéos, la sortie du livre, et nos anecdotes en direct.",
-    "mapLink": "Voir le lieu sur la carte",
-    "formTitle": "S’inscrire à l’exposition",
-    "formIntro": "Laissez vos coordonnées pour être invité·e. Les détails pratiques vous seront confirmés par e-mail.",
+    "stats": {
+      "title": "L’exposition en chiffres",
+      "registrations": "inscriptions",
+      "registrationsDetail": "et un vernissage complet",
+      "photographs": "photographies exposées",
+      "photographsDetail": "deux regards, celui d’une mère et celui de son fils",
+      "books": "livres déjà partis",
+      "booksDetail": "sur une édition limitée à {count} exemplaires",
+      "countries": "pays traversés",
+      "countriesDetail": "25 000 km de Paris au Cap, en 4x4"
+    },
+    "photos": {
+      "title": "Ce qui était accroché",
+      "body": "Les 30 photographies de l’exposition restent en vente en tirage d’art, en édition limitée.",
+      "link": "Voir toutes les photos →"
+    },
+    "poster": {
+      "eyebrow": "En souvenir",
+      "title": "L’affiche de l’exposition",
+      "body": "L’affiche officielle de l’exposition, au format A2 (42 × 59,4 cm). Pour garder une trace de ces trois jours, ou pour l’offrir.",
+      "cta": "Acheter l’affiche",
+      "note": "Paiement sécurisé par Stripe · envoi via Vinted (environ 1 €)"
+    },
+    "next": {
+      "title": "Et la prochaine ?",
+      "body": "Nous aimerions beaucoup recommencer. Laissez-nous votre e-mail : vous serez parmi les premiers prévenus de la prochaine exposition, avant tout le monde.",
+      "firstName": "Prénom (facultatif)",
+      "email": "E-mail",
+      "submit": "Me prévenir",
+      "submitting": "Envoi…",
+      "successTitle": "C’est noté, merci !",
+      "successBody": "Vous serez prévenu·e dès que la prochaine exposition sera annoncée.",
+      "error": "L’inscription n’a pas fonctionné. Vérifiez votre e-mail et réessayez.",
+      "privacy": "Un seul e-mail, pour annoncer la prochaine exposition. Rien d’autre."
+    },
+    "bookLine": "Le livre de l’aventure est toujours disponible.",
+    "bookLink": "Découvrir le livre",
     "posterAlt": "Affiche de l’exposition « 1 mère, 1 fils, 1 rêve », Paris, 27 — 29 novembre 2026"
   },
   "aPropos": {
@@ -444,6 +474,10 @@
       "don": {
         "name": "Don",
         "description": "Vous soutenez le projet, sans contrepartie fixe — merci."
+      },
+      "affiche-expo": {
+        "name": "L’affiche de l’exposition (A2)",
+        "description": "L’affiche officielle de l’exposition, au format A2 (42 × 59,4 cm)."
       }
     },
     "shipping": {
@@ -595,9 +629,9 @@
     "metaTitle": "Commande confirmée",
     "eyebrow": "Merci",
     "title": "Votre commande est confirmée.",
-    "body": "Un e-mail de confirmation vient de vous être envoyé, avec votre code de -10 % sur un tirage à l’exposition. Vous serez tenu·e informé·e de l’avancée du projet.",
+    "body": "Un e-mail de confirmation vient de vous être envoyé. Merci beaucoup pour votre soutien !",
     "note": "Une question sur votre commande ? Répondez simplement à l’e-mail de confirmation.",
-    "cta": "Retour au livre"
+    "cta": "Retour au site"
   },
   "journey": {
     "day": "Jour {day}",

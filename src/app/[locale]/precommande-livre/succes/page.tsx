@@ -37,7 +37,7 @@ export default async function BookPreorderSuccessPage() {
 
         <p className="mt-5 text-sm leading-relaxed text-paper-faint">{t('note')}</p>
 
-        <ButtonLink href="/precommande-livre" variant="outline" className="mt-12">
+        <ButtonLink href="/" variant="outline" className="mt-12">
           {t('cta')}
         </ButtonLink>
       </Container>

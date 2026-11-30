@@ -511,6 +511,7 @@ async function handleBookPreorderCompleted(session: Stripe.Checkout.Session) {
         delivery: delivery === 'retraitexposition' || delivery === 'envoivinted' ? delivery : null,
         expoPromoCode,
         extraDonationCents,
+        isBook: tier.book_units > 0,
       });
 
       const { error: sendError } = await getResend().emails.send({

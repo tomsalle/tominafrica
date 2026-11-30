@@ -85,7 +85,14 @@ export default async function AdminPreordersPage({
   }
 
   const supabase = createAdminClient();
-  const [{ data: pledgesData }, { data: tiersData }, { data: registrationsData }, { data: ordersData }, { data: itemsData }] =
+  const [
+    { data: pledgesData },
+    { data: tiersData },
+    { data: registrationsData },
+    { data: ordersData },
+    { data: itemsData },
+    { count: waitlistCount },
+  ] =
     await Promise.all([
     supabase
       .from('book_preorder_pledges')
@@ -97,6 +104,7 @@ export default async function AdminPreordersPage({
     supabase.from('exhibition_registrations').select('first_name,email,message,visit_days,visit_slots'),
     supabase.from('orders').select('id,total_cents,order_number,created_at,shipping_name,shipping_city').in('status', [...SOLD_STATUSES]),
     supabase.from('order_items').select('order_id,photo_title,option_label,quantity,total_cents'),
+    supabase.from('exhibition_waitlist').select('id', { count: 'exact', head: true }),
   ]);
 
   const pledges = (pledgesData ?? []) as Pledge[];
@@ -302,6 +310,11 @@ export default async function AdminPreordersPage({
               </div>
             ))}
           </dl>
+          <p className="mt-4 text-sm text-paper-dim">
+            Prochaine exposition :{' '}
+            <span className="text-paper tabular-nums">{waitlistCount ?? 0}</span>{' '}
+            {(waitlistCount ?? 0) > 1 ? 'personnes à prévenir' : 'personne à prévenir'} (laissé leur e-mail sur la page de l’exposition).
+          </p>
         </section>
 
         <section className="mt-16">

@@ -196,22 +196,52 @@
     "viewVideosCta": "Watch the trip’s videos"
   },
   "expositionPage": {
-    "metaTitle": "Exhibition in Paris, 27 — 29 November 2026",
-    "metaDescription": "Photography exhibition “1 mother, 1 son, 1 dream” at Mecanicus (Paris 14th), 27 — 29 November 2026: photographs from a journey from Paris to Cape Town, cars, videos and the book launch. Register for the opening.",
+    "metaTitle": "Exhibition in Paris: thank you!",
+    "metaDescription": "The exhibition “1 Mother, 1 Son, 1 Dream” took place at Mecanicus (Paris 14th), 27 — 29 November 2026: over 900 registrations, 30 photographs from a journey from Paris to Cape Town. Thank you! The poster is on sale, and you can be told about the next exhibition.",
     "backLink": "← Our Journey",
-    "title": "The exhibition",
+    "eyebrow": "Exhibition closed · Paris, 27 — 29 November 2026",
+    "title": "Thank you.",
+    "lead": "For three days at Mecanicus, far more of you came than we ever imagined. The opening night was full, and we had to set up visiting slots over the weekend so that everyone could enjoy the photographs.",
+    "lead2": "Thank you for coming, for taking the time to read the stories behind each face, and for leaving with a book or a print. Seeing these photographs on a wall, surrounded by you, was the most beautiful way to close this journey.",
+    "signature": "Charlotte and Tom",
     "eventName": "1 mother, 1 son, 1 dream — photography exhibition",
-    "datesShort": "27 — 29.11.2026",
-    "datesLabel": "Dates",
-    "datesValue": "Friday 27 to Sunday 29 November 2026",
-    "openingLabel": "Opening",
-    "openingValue": "Friday 27 November 2026 · full",
-    "venueLabel": "Venue",
-    "programmeLabel": "Programme",
-    "programmeValue": "Photographs from the journey, cars — in partnership with the venue hosting us —, the videos, the book launch, and our stories told live.",
-    "mapLink": "See the venue on the map",
-    "formTitle": "Register for the exhibition",
-    "formIntro": "Leave your details to be invited. Practical information will be confirmed by email.",
+    "stats": {
+      "title": "The exhibition in numbers",
+      "registrations": "registrations",
+      "registrationsDetail": "and a full opening night",
+      "photographs": "photographs on show",
+      "photographsDetail": "two perspectives, a mother’s and her son’s",
+      "books": "books already sold",
+      "booksDetail": "out of a limited edition of {count} copies",
+      "countries": "countries crossed",
+      "countriesDetail": "25,000 km from Paris to Cape Town, by 4x4"
+    },
+    "photos": {
+      "title": "What was on the walls",
+      "body": "The 30 photographs from the exhibition are still available as limited-edition fine art prints.",
+      "link": "See all the photos →"
+    },
+    "poster": {
+      "eyebrow": "A keepsake",
+      "title": "The exhibition poster",
+      "body": "The official exhibition poster, A2 size (42 × 59.4 cm). To remember these three days, or to give as a gift.",
+      "cta": "Buy the poster",
+      "note": "Secure payment by Stripe · shipping via Vinted (about €1)"
+    },
+    "next": {
+      "title": "What’s next?",
+      "body": "We would love to do it again. Leave us your email: you will be among the first to hear about the next exhibition, before anyone else.",
+      "firstName": "First name (optional)",
+      "email": "Email",
+      "submit": "Let me know",
+      "submitting": "Sending…",
+      "successTitle": "Noted, thank you!",
+      "successBody": "We will let you know as soon as the next exhibition is announced.",
+      "error": "That didn’t work. Check your email address and try again.",
+      "privacy": "Just one email, to announce the next exhibition. Nothing else."
+    },
+    "bookLine": "The book of the journey is still available.",
+    "bookLink": "Discover the book",
     "posterAlt": "Poster for the exhibition “1 mother, 1 son, 1 dream”, Paris, 27 — 29 November 2026"
   },
   "aPropos": {
@@ -444,6 +474,10 @@
       "don": {
         "name": "Donation",
         "description": "You support the project, with no fixed reward — thank you."
+      },
+      "affiche-expo": {
+        "name": "The exhibition poster (A2)",
+        "description": "The official exhibition poster, A2 size (42 × 59.4 cm)."
       }
     },
     "shipping": {
@@ -595,9 +629,9 @@
     "metaTitle": "Order confirmed",
     "eyebrow": "Thank you",
     "title": "Your order is confirmed.",
-    "body": "A confirmation email is on its way, with your code for 10% off a print at the exhibition. We will keep you posted on the project.",
+    "body": "A confirmation email is on its way. Thank you so much for your support!",
     "note": "A question about your order? Just reply to the confirmation e-mail.",
-    "cta": "Back to the book"
+    "cta": "Back to the site"
   },
   "journey": {
     "day": "Day {day}",
