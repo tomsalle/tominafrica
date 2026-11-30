@@ -95,7 +95,7 @@ export default async function AdminPreordersPage({
       .order('created_at', { ascending: false }),
     supabase.from('book_preorder_tiers').select('slug,book_units,stock_limit,claimed_count,published'),
     supabase.from('exhibition_registrations').select('first_name,email,message,visit_days,visit_slots'),
-    supabase.from('orders').select('id,total_cents').in('status', [...SOLD_STATUSES]),
+    supabase.from('orders').select('id,total_cents,order_number,created_at,shipping_name,shipping_city').in('status', [...SOLD_STATUSES]),
     supabase.from('order_items').select('order_id,photo_title,option_label,quantity,total_cents'),
   ]);
 
@@ -173,11 +173,12 @@ export default async function AdminPreordersPage({
       }, new Map<string, ReturnType<typeof printFormat> & { quantity: number; cents: number }>())
       .values(),
   ].sort((a, b) => a.area - b.area || Number(a.framed) - Number(b.framed));
-  const photoRows = [
-    ...soldItems
-      .reduce((map, item) => map.set(item.photo_title, (map.get(item.photo_title) ?? 0) + item.quantity), new Map<string, number>())
-      .entries(),
-  ].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'));
+  // Une ligne par tirage commandé : la photo et son format exact (orientation
+  // comprise), de quoi passer la commande chez l'imprimeur.
+  const ordersById = new Map(soldOrders.map((o) => [o.id, o]));
+  const toOrderRows = soldItems
+    .map((item) => ({ item, order: ordersById.get(item.order_id)! }))
+    .sort((a, b) => b.order.created_at.localeCompare(a.order.created_at));
   const printStats = [
     { label: 'Tirages vendus', value: String(printsSold), detail: `${formatRows.length} format${formatRows.length > 1 ? 's' : ''} différent${formatRows.length > 1 ? 's' : ''}` },
     { label: 'Commandes', value: String(soldOrders.length), detail: 'payées sur le site' },
@@ -236,8 +237,37 @@ export default async function AdminPreordersPage({
           {printsSold === 0 ? (
             <p className="mt-4 text-sm text-paper-dim">Aucun tirage vendu pour l’instant.</p>
           ) : (
-            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-              <table className="w-full text-sm">
+            <div className="mt-8 space-y-10">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[36rem] text-sm">
+                  <caption className="pb-3 text-left font-display text-xl font-light">À commander</caption>
+                  <thead>
+                    <tr className="border-b border-ink-line text-[0.6875rem] tracking-[0.12em] text-paper-faint uppercase">
+                      <th scope="col" className="py-2 pr-4 text-left font-normal">Photo</th>
+                      <th scope="col" className="py-2 pr-4 text-left font-normal">Dimensions</th>
+                      <th scope="col" className="py-2 pr-4 text-right font-normal">Qté</th>
+                      <th scope="col" className="py-2 pr-4 text-left font-normal">Client</th>
+                      <th scope="col" className="py-2 text-left font-normal">Commande</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-ink-line">
+                    {toOrderRows.map(({ item, order }, index) => (
+                      <tr key={`${order.id}-${index}`}>
+                        <th scope="row" className="py-2.5 pr-4 text-left font-medium text-paper">{item.photo_title}</th>
+                        <td className="py-2.5 pr-4 whitespace-nowrap text-paper tabular-nums">{item.option_label}</td>
+                        <td className="py-2.5 pr-4 text-right text-paper tabular-nums">{item.quantity}</td>
+                        <td className="py-2.5 pr-4 text-paper-dim">
+                          {[order.shipping_name, order.shipping_city].filter(Boolean).join(', ') || '—'}
+                        </td>
+                        <td className="py-2.5 whitespace-nowrap text-paper-dim tabular-nums">
+                          {order.order_number} · {new Date(order.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <table className="w-full max-w-md text-sm">
                 <caption className="pb-3 text-left font-display text-xl font-light">Par format</caption>
                 <thead>
                   <tr className="border-b border-ink-line text-[0.6875rem] tracking-[0.12em] text-paper-faint uppercase">
@@ -256,23 +286,7 @@ export default async function AdminPreordersPage({
                   ))}
                 </tbody>
               </table>
-              <table className="w-full text-sm">
-                <caption className="pb-3 text-left font-display text-xl font-light">Par photo</caption>
-                <thead>
-                  <tr className="border-b border-ink-line text-[0.6875rem] tracking-[0.12em] text-paper-faint uppercase">
-                    <th scope="col" className="py-2 text-left font-normal">Photo</th>
-                    <th scope="col" className="py-2 text-right font-normal">Tirages</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-ink-line tabular-nums">
-                  {photoRows.map(([title, quantity]) => (
-                    <tr key={title}>
-                      <th scope="row" className="py-2.5 text-left font-normal text-paper">{title}</th>
-                      <td className="py-2.5 text-right text-paper">{quantity}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+
             </div>
           )}
         </section>
