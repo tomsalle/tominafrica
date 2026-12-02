@@ -88,7 +88,7 @@ export function getPreorderBudget(): { lines: BudgetLine[]; totalCents: number }
 }
 
 // Stock réel compté à la main par Tom (dernier comptage : 131 livres restants
-// sur 300, le 2 décembre 2026 au soir ; le précédent, 168, datait du midi).
+// sur 300, le 2 décembre 2026 au soir).
 // L'espace privé en déduit le stock du moment : le comptage moins les livres
 // vendus depuis.
 export const BOOK_STOCK_COUNT = { countedAt: '2026-12-02T18:00:00+01:00', remaining: 131 } as const;
