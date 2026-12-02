@@ -72,7 +72,13 @@ export function BookOfferPanel({
           <>
             {offer ? (
               <div id={BUY_ANCHOR} className="mt-5 scroll-mt-40">
-                <TierPledgeForm tier={offer.tier} checkoutEnabled={checkoutEnabled} soldOut={false} phase={phase} />
+                <TierPledgeForm
+                  tier={offer.tier}
+                  checkoutEnabled={checkoutEnabled}
+                  // Stock réel (limite fixée en base) : bouton « Épuisé » une fois tout vendu.
+                  soldOut={offer.tier.stock_limit !== null && offer.tier.claimed_count >= offer.tier.stock_limit}
+                  phase={phase}
+                />
               </div>
             ) : null}
             <p className="mt-3 text-center text-xs text-paper-faint">{t('product.reassurance')}</p>
