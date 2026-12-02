@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AdminLoginForm, AdminNav } from '@/components/admin/AdminLoginForm';
 import { isAdmin, isAdminConfigured } from '@/lib/admin/auth';
+import { printCostCents } from '@/lib/admin/print-costs';
 import { BOOK_PREORDER_STEPS } from '@/lib/book-preorder/config';
 import { EXHIBITION_SLOTS, formatSlot, slotsForDay } from '@/lib/exhibition/event';
 import { estimateGuests, extraNamedPeople } from '@/lib/exhibition/guests';
@@ -102,7 +103,7 @@ export default async function AdminPreordersPage({
       .order('created_at', { ascending: false }),
     supabase.from('book_preorder_tiers').select('slug,book_units,stock_limit,claimed_count,published'),
     supabase.from('exhibition_registrations').select('first_name,email,message,visit_days,visit_slots'),
-    supabase.from('orders').select('id,total_cents,order_number,created_at,shipping_name,shipping_city').in('status', [...SOLD_STATUSES]),
+    supabase.from('orders').select('id,total_cents,shipping_cents,order_number,created_at,shipping_name,shipping_city').in('status', [...SOLD_STATUSES]),
     supabase.from('order_items').select('order_id,photo_title,option_label,quantity,total_cents'),
     supabase.from('exhibition_waitlist').select('id', { count: 'exact', head: true }),
   ]);
@@ -193,6 +194,53 @@ export default async function AdminPreordersPage({
     { label: 'Encaissé', value: formatPrice(printsCashed), detail: 'via Stripe, livraison comprise' },
   ];
 
+  // Chiffre d'affaires : tout ce qui a été encaissé, article par article. Le
+  // coût d'impression n'est connu que pour les tirages (devis Processus) : on
+  // en déduit ce qu'ils rapportent réellement. Frais Stripe non déduits.
+  const unitsOf = (p: Pledge) => p.quantity * (unitsBySlug.get(p.tier_slug_snapshot) ?? 1);
+  const bookSales = orders.filter((p) => (unitsBySlug.get(p.tier_slug_snapshot) ?? 1) > 0);
+  const net = (p: Pledge) => p.amount_cents - p.extra_donation_cents;
+  const sumOf = (list: Pledge[]) => ({
+    quantity: list.reduce((sum, p) => sum + unitsOf(p), 0),
+    cents: list.reduce((sum, p) => sum + net(p), 0),
+  });
+  const booksOnline = sumOf(bookSales.filter((p) => !isOffline(p)));
+  const booksCash = sumOf(bookSales.filter((p) => isOffline(p) && p.notes?.includes('espèces')));
+  const booksOffline = sumOf(bookSales.filter((p) => isOffline(p) && !p.notes?.includes('espèces')));
+  const posterSales = orders.filter((p) => p.tier_slug_snapshot === 'affiche-expo');
+  const posters = {
+    quantity: posterSales.reduce((sum, p) => sum + p.quantity, 0),
+    cents: posterSales.reduce((sum, p) => sum + net(p), 0),
+  };
+  const printsRevenue = soldItems.reduce((sum, item) => sum + (item.total_cents ?? 0), 0);
+  const unknownCostFormats = new Set<string>();
+  const printsCost = soldItems.reduce((sum, item) => {
+    const unit = printCostCents(item.option_label);
+    if (unit === null) {
+      unknownCostFormats.add(printFormat(item.option_label).label);
+      return sum;
+    }
+    return sum + unit * item.quantity;
+  }, 0);
+  const shippingRevenue = soldOrders.reduce((sum, o) => sum + (o.shipping_cents ?? 0), 0);
+  const revenueRows: { label: string; detail: string; quantity: number | null; cents: number; cost?: number; missing?: string }[] = [
+    { label: 'Livres vendus en ligne', detail: 'payés par carte sur le site', ...booksOnline },
+    { label: 'Livres payés en espèces', detail: 'à l’exposition', ...booksCash },
+    { label: 'Livres hors site', detail: 'précommandes d’octobre ajoutées à la main', ...booksOffline },
+    { label: 'Affiches de l’exposition', detail: 'payées en ligne', ...posters },
+    {
+      label: 'Tirages photo',
+      detail: 'prix des tirages, hors frais de port',
+      quantity: printsSold,
+      cents: printsRevenue,
+      cost: printsCost,
+      missing: unknownCostFormats.size ? [...unknownCostFormats].join(', ') : undefined,
+    },
+    { label: 'Frais de port des tirages', detail: 'payés par les clients', quantity: null, cents: shippingRevenue },
+    { label: 'Dons', detail: 'ajoutés au paiement, ou dons seuls', quantity: null, cents: donationTotal },
+  ];
+  const revenueTotal = revenueRows.reduce((sum, row) => sum + row.cents, 0);
+
   const stats = [
     { label: 'Livres précommandés', value: String(books), detail: `objectif en cours : ${step}` },
     { label: 'Commandes', value: String(orders.length), detail: `${online.length} en ligne · ${orders.length - online.length} hors site` },
@@ -230,6 +278,58 @@ export default async function AdminPreordersPage({
             </div>
           ))}
         </dl>
+
+        <section className="mt-16">
+          <h2 className="font-display text-2xl font-light sm:text-3xl">Chiffre d’affaires</h2>
+          <p className="mt-2 text-sm text-paper-dim">Tout ce qui a été encaissé, TTC. Les frais Stripe ne sont pas déduits.</p>
+          <div className="mt-6 overflow-x-auto border border-ink-line">
+            <table className="w-full min-w-[40rem] text-sm">
+              <thead>
+                <tr className="border-b border-ink-line bg-ink-soft text-[0.6875rem] tracking-[0.12em] text-paper-faint uppercase">
+                  <th scope="col" className="px-4 py-3 text-left font-normal">Vente</th>
+                  <th scope="col" className="px-4 py-3 text-right font-normal">Quantité</th>
+                  <th scope="col" className="px-4 py-3 text-right font-normal">Encaissé</th>
+                  <th scope="col" className="px-4 py-3 text-right font-normal">Coût d’impression</th>
+                  <th scope="col" className="px-4 py-3 text-right font-normal">Gagné</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink-line tabular-nums">
+                {revenueRows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row" className="px-4 py-3 text-left font-normal">
+                      <span className="block text-paper">{row.label}</span>
+                      <span className="block text-xs text-paper-faint">{row.detail}</span>
+                    </th>
+                    <td className="px-4 py-3 text-right text-paper">{row.quantity ?? '—'}</td>
+                    <td className="px-4 py-3 text-right text-paper">{formatPrice(row.cents)}</td>
+                    <td className="px-4 py-3 text-right text-paper-dim">
+                      {row.cost === undefined ? '—' : `− ${formatPrice(row.cost)}`}
+                      {row.missing ? <span className="block text-xs text-brand-text">prix manquant : {row.missing}</span> : null}
+                    </td>
+                    <td className="px-4 py-3 text-right font-medium text-paper">
+                      {row.cost === undefined ? '—' : formatPrice(row.cents - row.cost)}
+                      {row.missing ? <span className="block text-xs font-normal text-brand-text">provisoire</span> : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="border-t-2 border-paper-faint bg-ink-soft">
+                  <th scope="row" className="px-4 py-4 text-left font-medium text-paper">Total encaissé</th>
+                  <td />
+                  <td className="px-4 py-4 text-right font-display text-2xl font-light text-paper tabular-nums">
+                    {formatPrice(revenueTotal)}
+                  </td>
+                  <td colSpan={2} />
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-paper-faint">
+            Coût d’un tirage : devis Processus n° 115299 du 14/10/2026, remise de 15 % et TVA comprises (20 × 30 : 17,34 € ·
+            40 × 60 : 42,84 € · 60 × 60 : 83,64 € · 80 × 80 : 110,16 €).
+          </p>
+        </section>
 
         <section className="mt-16">
           <h2 className="font-display text-2xl font-light sm:text-3xl">Tirages vendus</h2>
