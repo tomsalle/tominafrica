@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { AdminLoginForm, AdminNav } from '@/components/admin/AdminLoginForm';
 import { isAdmin, isAdminConfigured } from '@/lib/admin/auth';
 import { printCostCents } from '@/lib/admin/print-costs';
-import { BOOK_PREORDER_STEPS } from '@/lib/book-preorder/config';
+import { BOOK_PREORDER_STEPS, BOOK_PRINT_RUN, BOOK_STOCK_COUNT } from '@/lib/book-preorder/config';
 import { EXHIBITION_SLOTS, formatSlot, slotsForDay } from '@/lib/exhibition/event';
 import { estimateGuests, extraNamedPeople } from '@/lib/exhibition/guests';
 import { formatPrice } from '@/lib/format';
@@ -103,7 +103,7 @@ export default async function AdminPreordersPage({
       .order('created_at', { ascending: false }),
     supabase.from('book_preorder_tiers').select('slug,book_units,stock_limit,claimed_count,published'),
     supabase.from('exhibition_registrations').select('first_name,email,message,visit_days,visit_slots'),
-    supabase.from('orders').select('id,total_cents,shipping_cents,order_number,created_at,shipping_name,shipping_city').in('status', [...SOLD_STATUSES]),
+    supabase.from('orders').select('id,total_cents,shipping_cents,order_number,created_at,shipping_name,shipping_city,stripe_checkout_session_id').in('status', [...SOLD_STATUSES]),
     supabase.from('order_items').select('order_id,photo_title,option_label,quantity,total_cents'),
     supabase.from('exhibition_waitlist').select('id', { count: 'exact', head: true }),
   ]);
@@ -188,10 +188,18 @@ export default async function AdminPreordersPage({
   const toOrderRows = soldItems
     .map((item) => ({ item, order: ordersById.get(item.order_id)! }))
     .sort((a, b) => b.order.created_at.localeCompare(a.order.created_at));
+  // Tirages : en ligne (Stripe) ou vendus de la main à la main (commande « hors-site-… »).
+  const offlineOrderIds = new Set(
+    soldOrders.filter((o) => o.stripe_checkout_session_id?.startsWith('hors-site-')).map((o) => o.id),
+  );
   const printStats = [
     { label: 'Tirages vendus', value: String(printsSold), detail: `${formatRows.length} format${formatRows.length > 1 ? 's' : ''} différent${formatRows.length > 1 ? 's' : ''}` },
-    { label: 'Commandes', value: String(soldOrders.length), detail: 'payées sur le site' },
-    { label: 'Encaissé', value: formatPrice(printsCashed), detail: 'via Stripe, livraison comprise' },
+    {
+      label: 'Commandes',
+      value: String(soldOrders.length),
+      detail: offlineOrderIds.size ? `dont ${offlineOrderIds.size} hors site` : 'payées sur le site',
+    },
+    { label: 'Encaissé', value: formatPrice(printsCashed), detail: 'livraison comprise' },
   ];
 
   // Chiffre d'affaires : tout ce qui a été encaissé, article par article. Le
@@ -206,36 +214,47 @@ export default async function AdminPreordersPage({
   });
   const booksOnline = sumOf(bookSales.filter((p) => !isOffline(p)));
   const booksCash = sumOf(bookSales.filter((p) => isOffline(p) && p.notes?.includes('espèces')));
-  const booksOffline = sumOf(bookSales.filter((p) => isOffline(p) && !p.notes?.includes('espèces')));
+  // Stock : compté à la main, puis diminué des livres vendus depuis le comptage.
+  const soldSinceCount = bookSales
+    .filter((p) => new Date(p.created_at) > new Date(BOOK_STOCK_COUNT.countedAt))
+    .reduce((sum, p) => sum + unitsOf(p), 0);
+  const stockNow = BOOK_STOCK_COUNT.remaining - soldSinceCount;
+  const vintedBooks = bookSales
+    .filter((p) => !isOffline(p) && delivery(p) === 'Envoi Vinted')
+    .reduce((sum, p) => sum + unitsOf(p), 0);
   const posterSales = orders.filter((p) => p.tier_slug_snapshot === 'affiche-expo');
   const posters = {
     quantity: posterSales.reduce((sum, p) => sum + p.quantity, 0),
     cents: posterSales.reduce((sum, p) => sum + net(p), 0),
   };
-  const printsRevenue = soldItems.reduce((sum, item) => sum + (item.total_cents ?? 0), 0);
-  const unknownCostFormats = new Set<string>();
-  const printsCost = soldItems.reduce((sum, item) => {
-    const unit = printCostCents(item.option_label);
-    if (unit === null) {
-      unknownCostFormats.add(printFormat(item.option_label).label);
-      return sum;
-    }
-    return sum + unit * item.quantity;
-  }, 0);
+  const printSummary = (items: typeof soldItems) => {
+    const missing = new Set<string>();
+    const cost = items.reduce((sum, item) => {
+      const unit = printCostCents(item.option_label);
+      if (unit === null) {
+        missing.add(printFormat(item.option_label).label);
+        return sum;
+      }
+      return sum + unit * item.quantity;
+    }, 0);
+    return {
+      quantity: items.reduce((sum, item) => sum + item.quantity, 0),
+      cents: items.reduce((sum, item) => sum + (item.total_cents ?? 0), 0),
+      cost,
+      missing: missing.size ? [...missing].join(', ') : undefined,
+    };
+  };
+  const printsOnline = printSummary(soldItems.filter((item) => !offlineOrderIds.has(item.order_id)));
+  const printsOffline = printSummary(soldItems.filter((item) => offlineOrderIds.has(item.order_id)));
   const shippingRevenue = soldOrders.reduce((sum, o) => sum + (o.shipping_cents ?? 0), 0);
   const revenueRows: { label: string; detail: string; quantity: number | null; cents: number; cost?: number; missing?: string }[] = [
     { label: 'Livres vendus en ligne', detail: 'payés par carte sur le site', ...booksOnline },
     { label: 'Livres payés en espèces', detail: 'à l’exposition', ...booksCash },
-    { label: 'Livres hors site', detail: 'précommandes d’octobre ajoutées à la main', ...booksOffline },
     { label: 'Affiches de l’exposition', detail: 'payées en ligne', ...posters },
-    {
-      label: 'Tirages photo',
-      detail: 'prix des tirages, hors frais de port',
-      quantity: printsSold,
-      cents: printsRevenue,
-      cost: printsCost,
-      missing: unknownCostFormats.size ? [...unknownCostFormats].join(', ') : undefined,
-    },
+    { label: 'Tirages photo vendus en ligne', detail: 'prix des tirages, hors frais de port', ...printsOnline },
+    ...(printsOffline.quantity
+      ? [{ label: 'Tirages photo hors site', detail: 'vendus de la main à la main', ...printsOffline }]
+      : []),
     { label: 'Frais de port des tirages', detail: 'payés par les clients', quantity: null, cents: shippingRevenue },
     { label: 'Dons', detail: 'ajoutés au paiement, ou dons seuls', quantity: null, cents: donationTotal },
   ];
@@ -327,8 +346,31 @@ export default async function AdminPreordersPage({
           </div>
           <p className="mt-3 text-xs leading-relaxed text-paper-faint">
             Coût d’un tirage : devis Processus n° 115299 du 14/10/2026, remise de 15 % et TVA comprises (20 × 30 : 17,34 € ·
-            40 × 60 : 42,84 € · 60 × 60 : 83,64 € · 80 × 80 : 110,16 €).
+            40 × 60 : 42,84 € · 60 × 60 : 83,64 € · 80 × 80 : 110,16 €). Absents du devis, estimés d’après le 80 × 80 au
+            prorata de la surface : 40 × 40 : 27,54 € · 60 × 90 : 92,95 €.
           </p>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="font-display text-2xl font-light sm:text-3xl">Stock de livres</h2>
+          <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-ink-line bg-ink-line lg:grid-cols-4">
+            {[
+              { label: 'Imprimés', value: String(BOOK_PRINT_RUN), detail: 'tirage total' },
+              {
+                label: 'Comptés le 2 déc.',
+                value: String(BOOK_STOCK_COUNT.remaining),
+                detail: 'livres restants, comptés à la main',
+              },
+              { label: 'Vendus depuis', value: String(soldSinceCount), detail: 'en ligne ou en espèces' },
+              { label: 'Stock actuel', value: String(stockNow), detail: `dont ${vintedBooks} commandés en envoi Vinted` },
+            ].map((s) => (
+              <div key={s.label} className="bg-ink-soft p-5">
+                <dt className="text-[0.6875rem] tracking-[0.14em] text-paper-faint uppercase">{s.label}</dt>
+                <dd className="mt-2 font-display text-3xl font-light tabular-nums sm:text-4xl">{s.value}</dd>
+                <dd className="mt-1 text-xs text-paper-dim">{s.detail}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className="mt-16">

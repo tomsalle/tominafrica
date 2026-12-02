@@ -86,3 +86,8 @@ export function getPreorderBudget(): { lines: BudgetLine[]; totalCents: number }
   ];
   return { lines, totalCents: lines.reduce((sum, line) => sum + line.amountCents, 0) };
 }
+
+// Stock réel compté par Tom le 2 décembre 2026 : 168 livres restants sur 300
+// (les 47 livres à envoyer par Vinted en font encore partie). L'espace privé
+// en déduit le stock du moment : 168 moins les livres vendus depuis.
+export const BOOK_STOCK_COUNT = { countedAt: '2026-12-02T12:00:00+01:00', remaining: 168 } as const;

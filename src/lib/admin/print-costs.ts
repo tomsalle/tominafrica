@@ -11,8 +11,12 @@
  *   60 × 80 : 82,00 € HT − 15 % = 69,70 € HT → 83,64 € TTC
  *   80 × 80 : 108,00 € HT − 15 % = 91,80 € HT → 110,16 € TTC
  *
- * Absents du devis (à compléter dès que Tom a le prix) : 40 × 40, 60 × 90,
- * et le surcoût d'un encadrement.
+ * Absents du devis : 40 × 40 et 60 × 90. À la demande de Tom (02/12/2026),
+ * estimés d'après le prix du 80 × 80, au prorata de la surface
+ * (110,16 € pour 6 400 cm², soit 1,72125 c/cm²) :
+ *   40 × 40 (1 600 cm²) → 27,54 € TTC
+ *   60 × 90 (5 400 cm²) → 92,95 € TTC
+ * Le surcoût d'un encadrement reste inconnu.
  *
  * Clé : « petit côté × grand côté » (l'orientation ne change pas le prix).
  */
@@ -22,6 +26,9 @@ export const PRINT_COST_CENTS: Record<string, number> = {
   '60 × 60': 8364,
   '60 × 80': 8364,
   '80 × 80': 11016,
+  // Estimations d'après le 80 × 80 (voir plus haut).
+  '40 × 40': 2754,
+  '60 × 90': 9295,
 };
 
 /** Coût TTC d'un tirage pour un libellé comme « 30 × 20 cm » ; null si inconnu (format absent du devis, ou encadré). */
