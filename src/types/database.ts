@@ -301,6 +301,27 @@ export type Database = {
         Relationships: [];
       };
 
+      admin_expenses: {
+        Row: {
+          id: string;
+          paid_by: string;
+          label: string;
+          amount_cents: number;
+          position: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          paid_by: string;
+          label: string;
+          amount_cents: number;
+          position?: number;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['admin_expenses']['Insert']>;
+        Relationships: [];
+      };
+
       exhibition_waitlist: {
         Row: {
           id: string;

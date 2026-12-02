@@ -94,6 +94,7 @@ export default async function AdminPreordersPage({
     { data: ordersData },
     { data: itemsData },
     { count: waitlistCount },
+    { data: expensesData },
   ] =
     await Promise.all([
     supabase
@@ -102,11 +103,12 @@ export default async function AdminPreordersPage({
         'id,full_name,email,phone,status,quantity,amount_cents,extra_donation_cents,tier_slug_snapshot,tier_name_snapshot,is_donation,notes,expo_promo_code,expo_promo_redeemed_at,public_name,public_message,stripe_checkout_session_id,created_at',
       )
       .order('created_at', { ascending: false }),
-    supabase.from('book_preorder_tiers').select('slug,book_units,stock_limit,claimed_count,published'),
+    supabase.from('book_preorder_tiers').select('slug,book_units,stock_limit,claimed_count,published,price_cents'),
     supabase.from('exhibition_registrations').select('first_name,email,message,visit_days,visit_slots'),
     supabase.from('orders').select('id,total_cents,shipping_cents,order_number,created_at,shipping_name,shipping_city,stripe_checkout_session_id').in('status', [...SOLD_STATUSES]),
     supabase.from('order_items').select('order_id,photo_title,option_label,quantity,total_cents'),
     supabase.from('exhibition_waitlist').select('id', { count: 'exact', head: true }),
+    supabase.from('admin_expenses').select('paid_by,label,amount_cents').order('position'),
   ]);
 
   const pledges = (pledgesData ?? []) as Pledge[];
@@ -262,6 +264,20 @@ export default async function AdminPreordersPage({
   const revenueTotal = revenueRows.reduce((sum, row) => sum + row.cents, 0);
   const stripeSummary = await getStripeSummary();
 
+  // Résultat : encaissé, moins frais Stripe, impression des tirages vendus et
+  // dépenses du livre et de l'expo (saisies en base, table admin_expenses).
+  const expenses = expensesData ?? [];
+  const expensesByPerson = [
+    ...expenses
+      .reduce((map, e) => map.set(e.paid_by, [...(map.get(e.paid_by) ?? []), e]), new Map<string, typeof expenses>())
+      .entries(),
+  ];
+  const expensesTotal = expenses.reduce((sum, e) => sum + e.amount_cents, 0);
+  const printCostsTotal = printsOnline.cost + printsOffline.cost;
+  const stripeFees = stripeSummary?.feesCents ?? 0;
+  const result = revenueTotal - stripeFees - printCostsTotal - expensesTotal;
+  const bookPrice = tiers.find((t) => t.slug === 'livre')?.price_cents ?? 0;
+
   const stats = [
     { label: 'Livres précommandés', value: String(books), detail: `objectif en cours : ${step}` },
     { label: 'Commandes', value: String(orders.length), detail: `${online.length} en ligne · ${orders.length - online.length} hors site` },
@@ -381,6 +397,79 @@ export default async function AdminPreordersPage({
             40 × 60 : 42,84 € · 60 × 60 : 83,64 € · 80 × 80 : 110,16 €). Absents du devis, estimés d’après le 80 × 80 au
             prorata de la surface : 40 × 40 : 27,54 € · 60 × 90 : 92,95 €.
           </p>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="font-display text-2xl font-light sm:text-3xl">Dépenses et résultat</h2>
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div className="space-y-6">
+              {expensesByPerson.map(([person, list]) => (
+                <table key={person} className="w-full text-sm">
+                  <caption className="pb-2 text-left text-[0.6875rem] tracking-[0.14em] text-paper-faint uppercase">
+                    Payé par {person}
+                  </caption>
+                  <tbody className="divide-y divide-ink-line tabular-nums">
+                    {list.map((e, index) => (
+                      <tr key={`${e.label}-${index}`}>
+                        <th scope="row" className="py-2 text-left font-normal text-paper-dim">{e.label}</th>
+                        <td className="py-2 text-right text-paper">{formatPrice(e.amount_cents)}</td>
+                      </tr>
+                    ))}
+                    <tr className="border-t border-paper-faint">
+                      <th scope="row" className="py-2 text-left font-medium text-paper">Total {person}</th>
+                      <td className="py-2 text-right font-medium text-paper">
+                        {formatPrice(list.reduce((sum, e) => sum + e.amount_cents, 0))}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              ))}
+            </div>
+
+            <div>
+              <table className="w-full text-sm">
+                <caption className="pb-2 text-left text-[0.6875rem] tracking-[0.14em] text-paper-faint uppercase">
+                  Le compte
+                </caption>
+                <tbody className="divide-y divide-ink-line tabular-nums">
+                  <tr>
+                    <th scope="row" className="py-2.5 text-left font-normal text-paper-dim">Total encaissé</th>
+                    <td className="py-2.5 text-right text-paper">{formatPrice(revenueTotal)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-2.5 text-left font-normal text-paper-dim">Frais Stripe</th>
+                    <td className="py-2.5 text-right text-paper">{stripeSummary ? `− ${formatPrice(stripeFees)}` : 'indisponibles'}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-2.5 text-left font-normal text-paper-dim">Impression des tirages vendus</th>
+                    <td className="py-2.5 text-right text-paper">− {formatPrice(printCostsTotal)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-2.5 text-left font-normal text-paper-dim">Dépenses du livre et de l’expo</th>
+                    <td className="py-2.5 text-right text-paper">− {formatPrice(expensesTotal)}</td>
+                  </tr>
+                  <tr className="border-t-2 border-paper-faint">
+                    <th scope="row" className="py-3 text-left font-medium text-paper">Résultat aujourd’hui</th>
+                    <td className={`py-3 text-right font-display text-3xl font-light ${result < 0 ? 'text-brand-text' : 'text-paper'}`}>
+                      {result < 0 ? '− ' : ''}
+                      {formatPrice(Math.abs(result))}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="mt-4 border border-ink-line bg-ink-soft px-4 py-3 text-sm leading-relaxed text-paper-dim">
+                Il reste <span className="text-paper tabular-nums">{stockNow}</span> livres en stock, soit{' '}
+                <span className="text-paper tabular-nums">{formatPrice(stockNow * bookPrice)}</span> de ventes possibles à{' '}
+                {formatPrice(bookPrice)}.
+                {result < 0 && stockNow * bookPrice > -result ? (
+                  <>
+                    {' '}Il suffit d’en vendre environ{' '}
+                    <span className="text-paper tabular-nums">{Math.ceil(-result / bookPrice)}</span> pour rentrer dans les frais.
+                  </>
+                ) : null}
+              </p>
+            </div>
+          </div>
         </section>
 
         <section className="mt-16">
