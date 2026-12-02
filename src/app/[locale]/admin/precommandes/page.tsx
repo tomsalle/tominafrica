@@ -357,7 +357,7 @@ export default async function AdminPreordersPage({
             {[
               { label: 'Imprimés', value: String(BOOK_PRINT_RUN), detail: 'tirage total' },
               {
-                label: 'Comptés le 2 déc.',
+                label: `Comptés le ${new Date(BOOK_STOCK_COUNT.countedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })}`,
                 value: String(BOOK_STOCK_COUNT.remaining),
                 detail: 'livres restants, comptés à la main',
               },
