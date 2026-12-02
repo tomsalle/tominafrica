@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AdminLoginForm, AdminNav } from '@/components/admin/AdminLoginForm';
 import { isAdmin, isAdminConfigured } from '@/lib/admin/auth';
 import { printCostCents } from '@/lib/admin/print-costs';
+import { getStripeSummary } from '@/lib/admin/stripe-summary';
 import { BOOK_PREORDER_STEPS, BOOK_PRINT_RUN, BOOK_STOCK_COUNT } from '@/lib/book-preorder/config';
 import { EXHIBITION_SLOTS, formatSlot, slotsForDay } from '@/lib/exhibition/event';
 import { estimateGuests, extraNamedPeople } from '@/lib/exhibition/guests';
@@ -259,6 +260,7 @@ export default async function AdminPreordersPage({
     { label: 'Dons', detail: 'ajoutés au paiement, ou dons seuls', quantity: null, cents: donationTotal },
   ];
   const revenueTotal = revenueRows.reduce((sum, row) => sum + row.cents, 0);
+  const stripeSummary = await getStripeSummary();
 
   const stats = [
     { label: 'Livres précommandés', value: String(books), detail: `objectif en cours : ${step}` },
@@ -300,7 +302,7 @@ export default async function AdminPreordersPage({
 
         <section className="mt-16">
           <h2 className="font-display text-2xl font-light sm:text-3xl">Chiffre d’affaires</h2>
-          <p className="mt-2 text-sm text-paper-dim">Tout ce qui a été encaissé, TTC. Les frais Stripe ne sont pas déduits.</p>
+          <p className="mt-2 text-sm text-paper-dim">Tout ce qui a été encaissé, TTC, puis le total une fois les frais Stripe déduits.</p>
           <div className="mt-6 overflow-x-auto border border-ink-line">
             <table className="w-full min-w-[40rem] text-sm">
               <thead>
@@ -341,9 +343,39 @@ export default async function AdminPreordersPage({
                   </td>
                   <td colSpan={2} />
                 </tr>
+                {stripeSummary ? (
+                  <>
+                    <tr className="border-t border-ink-line">
+                      <th scope="row" className="px-4 py-3 text-left font-normal">
+                        <span className="block text-paper">Frais Stripe</span>
+                        <span className="block text-xs text-paper-faint">prélevés sur les paiements par carte</span>
+                      </th>
+                      <td />
+                      <td className="px-4 py-3 text-right text-paper tabular-nums">− {formatPrice(stripeSummary.feesCents)}</td>
+                      <td colSpan={2} />
+                    </tr>
+                    <tr className="border-t-2 border-paper-faint bg-ink-soft">
+                      <th scope="row" className="px-4 py-4 text-left font-medium text-paper">Total après frais Stripe</th>
+                      <td />
+                      <td className="px-4 py-4 text-right font-display text-2xl font-light text-paper tabular-nums">
+                        {formatPrice(revenueTotal - stripeSummary.feesCents)}
+                      </td>
+                      <td colSpan={2} />
+                    </tr>
+                  </>
+                ) : null}
               </tfoot>
             </table>
           </div>
+          {stripeSummary ? (
+            <p className="mt-4 text-sm text-paper-dim">
+              Stripe : <span className="text-paper tabular-nums">{formatPrice(stripeSummary.paidOutCents)}</span> déjà virés
+              sur ton compte bancaire, <span className="text-paper tabular-nums">{formatPrice(stripeSummary.balanceCents)}</span>{' '}
+              encore sur Stripe (à venir).
+            </p>
+          ) : (
+            <p className="mt-4 text-sm text-paper-dim">Frais Stripe indisponibles pour le moment (Stripe ne répond pas).</p>
+          )}
           <p className="mt-3 text-xs leading-relaxed text-paper-faint">
             Coût d’un tirage : devis Processus n° 115299 du 14/10/2026, remise de 15 % et TVA comprises (20 × 30 : 17,34 € ·
             40 × 60 : 42,84 € · 60 × 60 : 83,64 € · 80 × 80 : 110,16 €). Absents du devis, estimés d’après le 80 × 80 au
