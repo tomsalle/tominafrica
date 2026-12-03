@@ -33,11 +33,12 @@ const PAPER = 'Hahnemühle Bright White 310g';
 // Prix de l'affiche « Les tirages » (TTC, en centimes), revus par Tom le
 // 23/11/2026 ; le 30 × 30 est retiré. Éditions limitées (24/11/2026) :
 // 30 exemplaires pour le petit format, 15 pour le moyen, 10 pour le grand.
+// Grand format passé de 60 × 90 à 60 × 80 le 03/12/2026, à la demande de Tom.
 const FORMATS = {
   normal: [
     { w: 20, h: 30, price: 6800, edition: 30 },
     { w: 40, h: 60, price: 23000, edition: 15 },
-    { w: 60, h: 90, price: 42000, edition: 10 },
+    { w: 60, h: 80, price: 42000, edition: 10 },
   ],
   square: [
     { w: 40, h: 40, price: 19000, edition: 30 },

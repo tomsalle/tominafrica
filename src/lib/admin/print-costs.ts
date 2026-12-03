@@ -16,6 +16,8 @@
  * (110,16 € pour 6 400 cm², soit 1,72125 c/cm²) :
  *   40 × 40 (1 600 cm²) → 27,54 € TTC
  *   60 × 90 (5 400 cm²) → 92,95 € TTC
+ * Le 60 × 90 n'est plus vendu depuis le 03/12/2026 (remplacé par le 60 × 80),
+ * mais reste ici pour les ventes déjà faites dans ce format.
  * Le surcoût d'un encadrement reste inconnu.
  *
  * Clé : « petit côté × grand côté » (l'orientation ne change pas le prix).
