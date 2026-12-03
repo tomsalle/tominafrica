@@ -229,6 +229,12 @@
 
 .book3d {
   --t: 3px; /* épaisseur : un magazine, pas un roman */
+  /* Élastique rouge du livre, mesuré sur l'affiche de l'exposition : à 6,5 %
+     de la pliure, 1,4 % de la largeur de la couverture. */
+  --elastic-at: 6.5%;
+  --elastic-w: max(2px, 1.4%);
+  --elastic: #932014;
+  --elastic-dark: #5e130c;
   --page: color-mix(in oklab, var(--color-paper) 92%, #c9b99a);
   --page-shade: color-mix(in oklab, var(--color-paper) 70%, var(--color-paper-dim));
   position: absolute;
@@ -320,6 +326,25 @@
   );
 }
 
+/* Élastique : bande rouge légèrement bombée, avec une ombre sur la couverture. */
+.book3d-elastic {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--elastic-at);
+  width: var(--elastic-w);
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--elastic-dark), var(--elastic) 30%, #a8291b 55%, var(--elastic-dark));
+  box-shadow: 1px 0 1.5px rgb(0 0 0 / 0.55);
+}
+
+/* Au dos, la pliure est à droite. */
+.book3d-elastic-back {
+  left: auto;
+  right: var(--elastic-at);
+  box-shadow: -1px 0 1.5px rgb(0 0 0 / 0.55);
+}
+
 /* Bloc de pages, légèrement en retrait des couvertures. */
 .book3d-page {
   top: 1px;
@@ -370,7 +395,16 @@
   left: 0;
   width: calc(100% - 2px);
   height: var(--t);
-  background: repeating-linear-gradient(0deg, var(--page) 0 1px, var(--page-shade) 1px 1.5px);
+  /* L'élastique passe par-dessus la tranche, du haut vers le bas. */
+  background:
+    linear-gradient(
+      90deg,
+      transparent var(--elastic-at),
+      var(--elastic) var(--elastic-at),
+      var(--elastic) calc(var(--elastic-at) + var(--elastic-w)),
+      transparent calc(var(--elastic-at) + var(--elastic-w))
+    ),
+    repeating-linear-gradient(0deg, var(--page) 0 1px, var(--page-shade) 1px 1.5px);
 }
 
 .book3d-edge-top {

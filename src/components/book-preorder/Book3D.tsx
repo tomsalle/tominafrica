@@ -26,6 +26,8 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
  * au survol, lumière qui change avec l'angle, ombre portée qui suit. Sur
  * ordinateur il suit la souris ; au doigt, on le fait pivoter en glissant. Le
  * bouton « Voir le dos » le retourne, avec un léger arc comme à la main.
+ * L'élastique rouge du vrai livre fait le tour de la couverture, près de la
+ * pliure (comme sur l'affiche de l'exposition).
  * Tout est figé si l'utilisateur a demandé à réduire les animations.
  */
 export function Book3D({
@@ -208,6 +210,7 @@ export function Book3D({
               sizes="(min-width: 1024px) 18rem, 45vw"
               className="object-cover"
             />
+            <span className="book3d-elastic" aria-hidden />
             <span className="book3d-shade book3d-shade-front" aria-hidden />
             <span className="book3d-sheen" aria-hidden />
           </div>
@@ -224,6 +227,7 @@ export function Book3D({
               sizes="(min-width: 1024px) 18rem, 45vw"
               className="object-cover"
             />
+            <span className="book3d-elastic book3d-elastic-back" aria-hidden />
             <span className="book3d-shade book3d-shade-back" aria-hidden />
             <span className="book3d-sheen" aria-hidden />
           </div>
