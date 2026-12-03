@@ -216,7 +216,7 @@ export default async function AdminPreordersPage({
     cents: list.reduce((sum, p) => sum + net(p), 0),
   });
   const booksOnline = sumOf(bookSales.filter((p) => !isOffline(p)));
-  const booksCash = sumOf(bookSales.filter((p) => isOffline(p) && p.notes?.includes('espèces')));
+  const booksCash = sumOf(bookSales.filter(isOffline));
   // Stock : compté à la main, puis diminué des livres vendus depuis le comptage.
   const soldSinceCount = bookSales
     .filter((p) => new Date(p.created_at) > new Date(BOOK_STOCK_COUNT.countedAt))
@@ -252,7 +252,7 @@ export default async function AdminPreordersPage({
   const shippingRevenue = soldOrders.reduce((sum, o) => sum + (o.shipping_cents ?? 0), 0);
   const revenueRows: { label: string; detail: string; quantity: number | null; cents: number; cost?: number; missing?: string }[] = [
     { label: 'Livres vendus en ligne', detail: 'payés par carte sur le site', ...booksOnline },
-    { label: 'Livres payés en espèces', detail: 'à l’exposition', ...booksCash },
+    { label: 'Livres vendus hors site', detail: 'de la main à la main (espèces à l’expo, ventes directes)', ...booksCash },
     { label: 'Affiches de l’exposition', detail: 'payées en ligne', ...posters },
     { label: 'Tirages photo vendus en ligne', detail: 'prix des tirages, hors frais de port', ...printsOnline },
     ...(printsOffline.quantity
