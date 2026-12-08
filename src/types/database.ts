@@ -208,6 +208,7 @@ export type Database = {
           updated_at: string;
           paid_at: string | null;
           shipped_at: string | null;
+          collected_by: string | null;
         };
         Insert: {
           id?: string;
@@ -235,6 +236,7 @@ export type Database = {
           updated_at?: string;
           paid_at?: string | null;
           shipped_at?: string | null;
+          collected_by?: string | null;
         };
         Update: Partial<Database['public']['Tables']['orders']['Insert']>;
         Relationships: [];
@@ -411,6 +413,7 @@ export type Database = {
           created_at: string;
           updated_at: string;
           paid_at: string | null;
+          collected_by: string | null;
         };
         Insert: {
           id?: string;
@@ -444,6 +447,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
           paid_at?: string | null;
+          collected_by?: string | null;
         };
         Update: Partial<Database['public']['Tables']['book_preorder_pledges']['Insert']>;
         Relationships: [];

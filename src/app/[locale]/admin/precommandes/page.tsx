@@ -35,6 +35,7 @@ type Pledge = {
   public_name: string | null;
   public_message: string | null;
   stripe_checkout_session_id: string;
+  collected_by: string | null;
   created_at: string;
 };
 
@@ -100,12 +101,12 @@ export default async function AdminPreordersPage({
     supabase
       .from('book_preorder_pledges')
       .select(
-        'id,full_name,email,phone,status,quantity,amount_cents,extra_donation_cents,tier_slug_snapshot,tier_name_snapshot,is_donation,notes,expo_promo_code,expo_promo_redeemed_at,public_name,public_message,stripe_checkout_session_id,created_at',
+        'id,full_name,email,phone,status,quantity,amount_cents,extra_donation_cents,tier_slug_snapshot,tier_name_snapshot,is_donation,notes,expo_promo_code,expo_promo_redeemed_at,public_name,public_message,stripe_checkout_session_id,collected_by,created_at',
       )
       .order('created_at', { ascending: false }),
     supabase.from('book_preorder_tiers').select('slug,book_units,stock_limit,claimed_count,published,price_cents'),
     supabase.from('exhibition_registrations').select('first_name,email,message,visit_days,visit_slots'),
-    supabase.from('orders').select('id,total_cents,shipping_cents,order_number,created_at,shipping_name,shipping_city,stripe_checkout_session_id').in('status', [...SOLD_STATUSES]),
+    supabase.from('orders').select('id,total_cents,shipping_cents,order_number,created_at,shipping_name,shipping_city,stripe_checkout_session_id,collected_by').in('status', [...SOLD_STATUSES]),
     supabase.from('order_items').select('order_id,photo_title,option_label,quantity,total_cents'),
     supabase.from('exhibition_waitlist').select('id', { count: 'exact', head: true }),
     supabase.from('admin_expenses').select('paid_by,label,amount_cents').order('position'),
@@ -276,6 +277,52 @@ export default async function AdminPreordersPage({
   const printCostsTotal = printsOnline.cost + printsOffline.cost;
   const stripeFees = stripeSummary?.feesCents ?? 0;
   const result = revenueTotal - stripeFees - printCostsTotal - expensesTotal;
+
+  // Partage Charlotte / Tom (décidé le 08/12/2026) : chacun récupère ses
+  // dépenses, puis le bénéfice est coupé en deux. Tom encaisse tout (Stripe,
+  // espèces, ventes directes) sauf les ventes marquées collected_by =
+  // 'Charlotte', et paie l'impression des tirages. Les frais Stripe sont
+  // prélevés avant le virement sur son compte.
+  const PARTNER = 'Charlotte';
+  const partnerPledges = paid.filter((p) => p.collected_by === PARTNER);
+  const partnerOrders = soldOrders.filter((o) => o.collected_by === PARTNER);
+  const partnerSales = [
+    ...partnerOrders.flatMap((o) =>
+      soldItems.filter((item) => item.order_id === o.id).map((item) => `« ${item.photo_title} »`),
+    ),
+    ...partnerPledges.map((p) => `${unitsOf(p) || p.quantity} × ${p.tier_name_snapshot}`),
+  ];
+  const partnerCollected =
+    partnerPledges.reduce((sum, p) => sum + p.amount_cents, 0) + partnerOrders.reduce((sum, o) => sum + o.total_cents, 0);
+  const partnerExpenses = expenses.filter((e) => e.paid_by === PARTNER).reduce((sum, e) => sum + e.amount_cents, 0);
+  const tomExpenses = expensesTotal - partnerExpenses;
+  const tomCollected = revenueTotal - partnerCollected - stripeFees;
+  const partnerShare = Math.round(result / 2);
+  // > 0 : Tom vire à Charlotte ; < 0 : Charlotte vire à Tom.
+  const transfer = partnerExpenses + partnerShare - partnerCollected;
+  const tomShare = tomCollected - tomExpenses - printCostsTotal - transfer;
+  const signed = (cents: number) => `${cents < 0 ? '− ' : '+ '}${formatPrice(Math.abs(cents))}`;
+  const shareTables = [
+    {
+      person: PARTNER,
+      rows: [
+        { label: 'A encaissé', detail: partnerSales.join(', ') || 'aucune vente', cents: partnerCollected },
+        { label: 'Dépenses qu’elle a payées', cents: -partnerExpenses },
+        { label: transfer >= 0 ? 'Virement reçu de Tom' : 'Virement à Tom', cents: transfer },
+      ],
+      share: partnerShare,
+    },
+    {
+      person: 'Tom',
+      rows: [
+        { label: 'A encaissé', detail: 'tout le reste, frais Stripe déduits', cents: tomCollected },
+        { label: 'Dépenses qu’il a payées', cents: -tomExpenses },
+        { label: 'Impression des tirages vendus', cents: -printCostsTotal },
+        { label: transfer >= 0 ? `Virement à ${PARTNER}` : `Virement reçu de ${PARTNER}`, cents: -transfer },
+      ],
+      share: tomShare,
+    },
+  ];
   const bookPrice = tiers.find((t) => t.slug === 'livre')?.price_cents ?? 0;
 
   const stats = [
@@ -470,6 +517,61 @@ export default async function AdminPreordersPage({
               </p>
             </div>
           </div>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="font-display text-2xl font-light sm:text-3xl">Partage {PARTNER} / Tom</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper-dim">
+            Chacun récupère d’abord ses dépenses, puis le bénéfice est partagé à parts égales. Tom encaisse les ventes
+            (Stripe, espèces, ventes directes) sauf celles encaissées par {PARTNER}, et paie l’impression des tirages.
+          </p>
+
+          <div className="mt-6 border border-ink-line bg-ink-soft p-5 sm:p-6">
+            <p className="text-[0.6875rem] tracking-[0.14em] text-paper-faint uppercase">À virer aujourd’hui</p>
+            <p className="mt-2 font-display text-4xl font-light tabular-nums sm:text-5xl">{formatPrice(Math.abs(transfer))}</p>
+            <p className="mt-2 text-sm text-paper-dim">
+              {transfer === 0
+                ? 'Rien à virer : les comptes sont équilibrés.'
+                : transfer > 0
+                  ? `De Tom à ${PARTNER}.`
+                  : `De ${PARTNER} à Tom.`}
+              {stripeSummary ? null : ' Provisoire : frais Stripe indisponibles, non déduits.'}
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+            {shareTables.map((t) => (
+              <table key={t.person} className="w-full text-sm">
+                <caption className="pb-2 text-left text-[0.6875rem] tracking-[0.14em] text-paper-faint uppercase">
+                  {t.person}
+                </caption>
+                <tbody className="divide-y divide-ink-line tabular-nums">
+                  {t.rows.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row" className="py-2.5 pr-4 text-left font-normal text-paper-dim">
+                        {row.label}
+                        {'detail' in row && row.detail ? (
+                          <span className="block text-xs text-paper-faint">{row.detail}</span>
+                        ) : null}
+                      </th>
+                      <td className="py-2.5 text-right align-top whitespace-nowrap text-paper">{signed(row.cents)}</td>
+                    </tr>
+                  ))}
+                  <tr className="border-t-2 border-paper-faint">
+                    <th scope="row" className="py-3 text-left font-medium text-paper">Sa moitié du bénéfice</th>
+                    <td className="py-3 text-right font-display text-2xl font-light whitespace-nowrap text-paper">
+                      {t.share < 0 ? '− ' : ''}
+                      {formatPrice(Math.abs(t.share))}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-paper-faint">
+            Une vente encaissée par {PARTNER} se marque en base (colonne « collected_by » de la commande). Les ventes
+            pas encore payées (devis, livres en stock) ne comptent qu’une fois encaissées.
+          </p>
         </section>
 
         <section className="mt-16">
