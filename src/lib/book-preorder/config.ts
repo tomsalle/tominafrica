@@ -91,6 +91,9 @@ export function getPreorderBudget(): { lines: BudgetLine[]; totalCents: number }
 // sur 300, le 2 décembre 2026 à 18 h 50, après 4 livres offerts ; 2 d'entre
 // eux sont mis de côté pour des ventes à venir, d'où une vente en ligne
 // limitée à 125 dans book_preorder_tiers.stock_limit).
+// Le 09/12/2026, Tom a retiré de ce stock les 2 livres du Pack Duo de
+// Delphine Posson (commandé le 16/10 en retrait à l'expo, pas encore remis),
+// qui y étaient encore comptés : 127 − 2 = 125.
 // L'espace privé en déduit le stock du moment : le comptage moins les livres
 // vendus depuis.
-export const BOOK_STOCK_COUNT = { countedAt: '2026-12-02T18:50:00+01:00', remaining: 127 } as const;
+export const BOOK_STOCK_COUNT = { countedAt: '2026-12-02T18:50:00+01:00', remaining: 125 } as const;
