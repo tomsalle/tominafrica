@@ -21,7 +21,7 @@ export function PhotoCard({
     photo.image_width && photo.image_height ? photo.image_width / photo.image_height : 4 / 3;
 
   return (
-    <Link href={`/photo/${photo.slug}`} className="group block">
+    <Link href={`/photo/${photo.slug}`} prefetch={false} className="group block">
       {/* Pas de zoom ni de voile au survol : la photo reste entière, cadrée
           comme l'auteur l'a voulue. Le retour visuel passe par le titre. */}
       <div className="relative w-full overflow-hidden bg-ink-soft" style={{ aspectRatio: ratio }}>

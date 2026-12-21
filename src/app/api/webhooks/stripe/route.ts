@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
 import { isContactFormEnabled, serverEnv } from '@/lib/env';
@@ -76,6 +77,12 @@ export async function POST(request: Request) {
         // Les autres événements sont acquittés sans traitement : renvoyer une
         // erreur ferait réessayer Stripe indéfiniment pour rien.
         break;
+    }
+
+    // Une vente ou un remboursement change les stocks et les éditions restantes :
+    // les pages (rafraîchies seulement une fois par heure) sont refaites aussitôt.
+    if (event.type === 'checkout.session.completed' || event.type === 'charge.refunded') {
+      revalidatePath('/', 'layout');
     }
   } catch (error) {
     console.error(`[webhook] échec du traitement de ${event.type}`, error);

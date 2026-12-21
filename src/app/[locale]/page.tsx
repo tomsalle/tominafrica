@@ -13,9 +13,9 @@ import { JOURNEY_COUNTRIES, JOURNEY_KM } from '@/lib/journey';
 import { getJourneyPhotos } from '@/lib/queries/photos';
 import { getSeriesList } from '@/lib/queries/series';
 
-// Rendu statique, rafraîchi chaque minute : une photo publiée (ou masquée)
-// par la tâche programmée apparaît (ou disparaît) presque aussitôt.
-export const revalidate = 60;
+// Rendu statique, rafraîchi au plus une fois par heure (forfait Vercel) ;
+// une vente en ligne rafraîchit tout aussitôt (webhook Stripe).
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

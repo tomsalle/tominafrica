@@ -12,8 +12,8 @@ import { formatPrice } from '@/lib/format';
 import { photoSrc } from '@/lib/images';
 import { getJourneyPhotos } from '@/lib/queries/photos';
 
-// Le nombre de livres vendus suit les ventes ; le reste est figé.
-export const revalidate = 300;
+// Le nombre de livres vendus suit les ventes (webhook Stripe) ; le reste est figé.
+export const revalidate = 3600;
 
 const POSTER_SLUG = 'affiche-expo';
 const GALLERY_PATH = '/series/1-mere-1-fils-1-reve';

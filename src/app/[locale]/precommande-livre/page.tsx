@@ -23,8 +23,9 @@ import { isCheckoutEnabled } from '@/lib/env';
 import { formatPrice } from '@/lib/format';
 import { pageAlternates } from '@/i18n/alternates';
 
-// La jauge doit rester à jour — pas une page figée une heure comme le catalogue.
-export const revalidate = 60;
+// Rafraîchi au plus une fois par heure ; une vente en ligne met la jauge à
+// jour aussitôt (webhook Stripe).
+export const revalidate = 3600;
 
 // Couverture photographiée (maquette fournie par Tom), sur son fond olive.
 const BOOK_IMAGE = '/precommande-livre/extraits/01-couverture.avif';

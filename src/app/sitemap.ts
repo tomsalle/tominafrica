@@ -5,8 +5,8 @@ import { publicEnv } from '@/lib/env';
 import { getAllPhotoSlugs } from '@/lib/queries/photos';
 import { getAllSeriesSlugs } from '@/lib/queries/series';
 
-// Rafraîchi toutes les 10 minutes : les photos de l'expo y entrent le soir du vernissage.
-export const revalidate = 600;
+// Rafraîchi une fois par jour : le catalogue bouge rarement.
+export const revalidate = 86400;
 
 /** Entrée bilingue : une URL par langue, avec les alternates hreflang qui vont avec. */
 function bilingualEntry(

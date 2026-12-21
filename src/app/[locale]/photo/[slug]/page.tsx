@@ -21,9 +21,10 @@ import { photoStory } from '@/content/photo-stories';
 import { countryName, formatFieldDate, journeyDay } from '@/lib/journey';
 import { getAllPhotoSlugs, getJourneyPhotos, getPhotoBySlug, type JourneyPhoto } from '@/lib/queries/photos';
 
-// Rafraîchi chaque minute : les photos de l'expo sont publiées (et masquées)
-// à heure fixe par une tâche programmée en base.
-export const revalidate = 60;
+// Rafraîchi au plus une fois par heure (forfait Vercel) ; une vente en ligne
+// rafraîchit tout aussitôt (webhook Stripe). Une photo publiée à heure fixe
+// par la tâche programmée apparaît donc avec jusqu'à une heure de retard.
+export const revalidate = 3600;
 
 type PageProps = { params: Promise<{ slug: string; locale: string }> };
 

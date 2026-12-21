@@ -10,8 +10,8 @@ import { pageAlternates } from '@/i18n/alternates';
 import { photoAbsoluteSrc } from '@/lib/images';
 import { getAllSeriesSlugs, getSeriesBySlug } from '@/lib/queries/series';
 
-// Rafraîchi chaque minute : voir la page d'accueil.
-export const revalidate = 60;
+// Rafraîchi au plus une fois par heure : voir la page d'accueil.
+export const revalidate = 3600;
 
 type PageProps = { params: Promise<{ slug: string; locale: string }> };
 
